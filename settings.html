@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0369a1">
+    <title>CÀI ĐẶT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="#" aria-label="Trang chủ">
+                <span class="brand-mark">₫</span>
+                <span>Fin<span>Mate</span></span>
+            </a>
+            <p class="nav-label">Điều hướng</p>
+            <nav class="nav-list" aria-label="Điều hướng chính">
+                <a class="nav-link" href="#" data-message="Trang chủ đang được chuẩn bị."><span class="nav-icon" aria-hidden="true">⌂</span> TRANG CHỦ</a>
+                <a class="nav-link" href="#" data-message="Lịch sử giao dịch đang được chuẩn bị."><span class="nav-icon" aria-hidden="true">◷</span> LỊCH SỬ GIAO DỊCH</a>
+                <a class="nav-link" href="#" data-message="Thống kê báo cáo đang được chuẩn bị."><span class="nav-icon" aria-hidden="true">▥</span> THỐNG KÊ BÁO CÁO</a>
+                <a class="nav-link" href="#" data-message="Mục tiêu tiết kiệm đang được chuẩn bị."><span class="nav-icon" aria-hidden="true">◎</span> MỤC TIÊU TIẾT KIỆM</a>
+                <a class="nav-link active" href="#settings-form"><span class="nav-icon" aria-hidden="true">⚙</span> CÀI ĐẶT</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="user-mini"><span class="mini-avatar" id="sidebar-account-avatar">TK</span><span id="sidebar-account-name">Tài khoản</span></div>
+                Quản lý tài chính, sống an tâm.
+            </div>
+        </aside>
+
+        <main>
+            <header class="topbar">
+                <div class="breadcrumb">Tài khoản <span aria-hidden="true"> / </span> <strong>Cài đặt</strong></div>
+                <button class="save-button" type="submit" form="settings-form">✓ <span>Lưu thay đổi</span></button>
+                <div class="topbar-user"><span class="mini-avatar" id="topbar-account-avatar">TK</span><span id="account-name">Tài khoản</span></div>
+            </header>
+
+            <div class="content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Cài đặt</h1>
+                        <p class="subtitle">Quản lý tài khoản và tùy chỉnh trải nghiệm của bạn.</p>
+                    </div>
+                </div>
+
+                <form id="settings-form">
+                    <section class="settings-section" id="profile">
+                        <div class="section-heading" role="button" tabindex="0" aria-expanded="true">
+                            <span class="section-icon" aria-hidden="true">◉</span>
+                            <div><h2>Hồ sơ cá nhân</h2><p>Thông tin cá nhân của bạn.</p></div>
+                        </div>
+                        <div class="profile-layout">
+                            <div class="avatar-area">
+                                <div class="avatar-preview" id="avatar-preview" aria-label="Ảnh đại diện">TK</div>
+                                <label class="upload-label" for="avatar-upload">＋ Đổi ảnh đại diện</label>
+                                <input class="sr-only" id="avatar-upload" type="file" accept="image/*">
+                                <span class="upload-note">JPG, PNG tối đa 5 MB</span>
+                            </div>
+                            <div class="field-grid">
+                                <div class="field"><label for="full-name">Họ và tên</label><input id="full-name" name="fullName" type="text" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name"></div>
+                                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="Ví dụ: an.nguyen@email.com" autocomplete="email"></div>
+                                <div class="field"><label for="phone">Số điện thoại</label><input id="phone" name="phone" type="tel" placeholder="Ví dụ: 0901234567" autocomplete="tel"></div>
+                                <div class="field"><label for="profile-note">Giới thiệu</label><input id="profile-note" name="profileNote" type="text" placeholder="Ví dụ: Một chút về bạn"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="settings-section collapsed" id="security">
+                        <div class="section-heading" role="button" tabindex="0" aria-expanded="false">
+                            <span class="section-icon" aria-hidden="true">◇</span>
+                            <div><h2>Bảo mật</h2><p>Bảo vệ tài khoản và quản lý các phiên đăng nhập.</p></div>
+                        </div>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="current-password">Mật khẩu hiện tại</label>
+                                <div class="password-input-wrap">
+                                    <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu hiện tại">
+                                    <button class="password-toggle" type="button" data-password-toggle="current-password" aria-label="Hiển thị mật khẩu" title="Hiển thị mật khẩu">Hiện</button>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="new-password">Mật khẩu mới</label>
+                                <div class="password-input-wrap">
+                                    <input id="new-password" name="newPassword" type="password" minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$" title="Mật khẩu có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu đặc biệt, không chứa khoảng cách." placeholder="Nhập mật khẩu mới" autocomplete="new-password">
+                                    <button class="password-toggle" type="button" data-password-toggle="new-password" aria-label="Hiển thị mật khẩu" title="Hiển thị mật khẩu">Hiện</button>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="confirm-password">Xác nhận mật khẩu mới</label>
+                                <div class="password-input-wrap">
+                                    <input id="confirm-password" name="confirmPassword" type="password" minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$" title="Mật khẩu xác nhận phải giống mật khẩu mới và đáp ứng cùng điều kiện bảo mật." placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+                                    <button class="password-toggle" type="button" data-password-toggle="confirm-password" aria-label="Hiển thị mật khẩu" title="Hiển thị mật khẩu">Hiện</button>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="password-guidance">Nhập mật khẩu hiện tại để đổi mật khẩu. Mật khẩu mới phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu đặc biệt; không được chứa khoảng trắng.</small>
+                        <div class="divider"></div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Quản lý phiên đăng nhập</div><div class="row-description">Thiết bị hiện tại: Windows · Phiên này</div></div>
+                            <button class="button" type="button" data-message="Bạn đang sử dụng phiên đăng nhập hiện tại.">Xem phiên</button>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Đăng xuất tài khoản</div><div class="row-description">Đăng xuất khỏi tài khoản trên thiết bị này.</div></div>
+                            <button class="button danger" type="button" data-confirm="Bạn có chắc chắn muốn đăng xuất khỏi tài khoản này không?" data-message="Chức năng đăng xuất cần được kết nối với hệ thống tài khoản.">Đăng xuất</button>
+                        </div>
+                    </section>
+
+                    <section class="settings-section collapsed" id="finance">
+                        <div class="section-heading" role="button" tabindex="0" aria-expanded="false">
+                            <span class="section-icon" aria-hidden="true">₫</span>
+                            <div><h2>Thiết lập tài chính</h2><p>Cài đặt tiền tệ, số dư và ngân sách mặc định.</p></div>
+                        </div>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="currency">Đơn vị tiền tệ</label>
+                                <select id="currency" name="currency"><option value="VND">₫ Việt Nam đồng (VND)</option><option value="USD">$ Đô la Mỹ (USD)</option><option value="EUR">€ Euro (EUR)</option></select>
+                            </div>
+                            <div class="field"><label for="balance">Số dư ban đầu</label><input id="balance" name="balance" type="text" inputmode="numeric" placeholder="Ví dụ: 5 000 000"><small>Số tiền hiện có khi bắt đầu sử dụng.</small></div>
+                            <div class="field">
+                                <label for="budget">Ngân sách mặc định mỗi tháng</label>
+                                <input id="budget" name="budget" type="text" inputmode="numeric" placeholder="Ví dụ: 10 000 000">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="settings-section collapsed" id="notifications">
+                        <div class="section-heading" role="button" tabindex="0" aria-expanded="false">
+                            <span class="section-icon" aria-hidden="true">🔔</span>
+                            <div><h2>Thông báo</h2><p>Chọn những cập nhật bạn muốn nhận.</p></div>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Thông báo vượt ngân sách</div><div class="row-description">Nhắc bạn khi chi tiêu gần hoặc vượt giới hạn.</div></div>
+                            <label class="switch"><input type="checkbox" name="notifyBudget" checked aria-label="Thông báo vượt ngân sách"><span class="switch-track"></span></label>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Nhắc ghi chép chi tiêu</div><div class="row-description">Nhắc bạn cập nhật các khoản thu chi mỗi ngày.</div></div>
+                            <label class="switch"><input type="checkbox" name="notifyExpenses" checked aria-label="Nhắc ghi chép chi tiêu"><span class="switch-track"></span></label>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Nhắc thanh toán hóa đơn</div><div class="row-description">Nhận nhắc nhở trước ngày đến hạn thanh toán.</div></div>
+                            <label class="switch"><input type="checkbox" name="notifyBills" checked aria-label="Nhắc thanh toán hóa đơn"><span class="switch-track"></span></label>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Thông báo thu nhập</div><div class="row-description">Cập nhật khi có khoản thu nhập mới được ghi nhận.</div></div>
+                            <label class="switch"><input type="checkbox" name="notifyIncome" aria-label="Thông báo thu nhập"><span class="switch-track"></span></label>
+                        </div>
+                    </section>
+
+                    <section class="settings-section collapsed" id="appearance">
+                        <div class="section-heading" role="button" tabindex="0" aria-expanded="false">
+                            <span class="section-icon" aria-hidden="true">◐</span>
+                            <div><h2>Giao diện</h2><p>Tùy chỉnh hiển thị trên thiết bị của bạn.</p></div>
+                        </div>
+                        <div class="field">
+                            <span class="field-label">Chế độ hiển thị</span>
+                            <div class="choice-grid">
+                                <label class="choice-card"><input type="radio" name="theme" value="light" checked><span class="choice-symbol">☀️</span><span><strong>Chế độ sáng</strong><br><small>Sáng rõ, dễ theo dõi</small></span></label>
+                                <label class="choice-card"><input type="radio" name="theme" value="dark"><span class="choice-symbol">🌙</span><span><strong>Chế độ tối</strong><br><small>Dịu mắt khi thiếu sáng</small></span></label>
+                            </div>
+                        </div>
+                        <div class="field" style="margin-top:18px">
+                            <label for="language">Ngôn ngữ</label>
+                            <select id="language" name="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
+                        </div>
+                        <div class="inline-row" style="margin-top:12px">
+                            <div><div class="row-title">Tùy chỉnh giao diện</div><div class="row-description">Cá nhân hóa màu sắc và cách hiển thị.</div></div>
+                            <button class="button" type="button" data-message="Tùy chỉnh giao diện sẽ sớm được cập nhật.">Tùy chỉnh</button>
+                        </div>
+                    </section>
+
+                    <section class="settings-section collapsed" id="data">
+                        <div class="section-heading" role="button" tabindex="0" aria-expanded="false">
+                            <span class="section-icon" aria-hidden="true">▤</span>
+                            <div><h2>Quản lý dữ liệu</h2><p>Xuất, sao lưu hoặc khôi phục dữ liệu chi tiêu của bạn.</p></div>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Xuất dữ liệu chi tiêu</div><div class="row-description">Tải dữ liệu về máy dưới dạng Excel hoặc CSV.</div></div>
+                            <div class="data-actions">
+                                <button class="button" type="button" data-message="Chức năng xuất Excel cần được kết nối với dữ liệu chi tiêu.">↓ Excel</button>
+                                <button class="button" type="button" data-message="Chức năng xuất CSV cần được kết nối với dữ liệu chi tiêu.">↓ CSV</button>
+                            </div>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Sao lưu dữ liệu</div><div class="row-description">Tạo bản sao lưu để giữ an toàn cho dữ liệu.</div></div>
+                            <button class="button" type="button" data-message="Chức năng sao lưu cần được kết nối với hệ thống dữ liệu.">Tạo bản sao lưu</button>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Khôi phục dữ liệu</div><div class="row-description">Khôi phục dữ liệu từ một bản sao lưu trước đó.</div></div>
+                            <button class="button" type="button" data-message="Chức năng khôi phục cần được kết nối với hệ thống dữ liệu.">Khôi phục</button>
+                        </div>
+                        <div class="inline-row">
+                            <div><div class="row-title">Xóa dữ liệu chi tiêu</div><div class="row-description">Xóa vĩnh viễn toàn bộ lịch sử thu chi của bạn.</div></div>
+                            <button class="button danger" type="button" data-confirm="Bạn có chắc chắn muốn xóa vĩnh viễn toàn bộ dữ liệu chi tiêu không? Thao tác này không thể hoàn tác." data-message="Không thể xóa dữ liệu trong bản giao diện mẫu.">Xóa dữ liệu</button>
+                        </div>
+                    </section>
+
+                    <section class="settings-section collapsed" id="help">
+                        <div class="section-heading" role="button" tabindex="0" aria-expanded="false">
+                            <span class="section-icon" aria-hidden="true">?</span>
+                            <div><h2>Hỗ trợ và thông tin</h2><p>Tìm hiểu thêm và nhận trợ giúp khi cần.</p></div>
+                        </div>
+                        <div class="help-grid">
+                            <a class="help-link" href=""><span>Hướng dẫn sử dụng</span><span>↗</span></a>
+                            <a class="help-link" href=""><span>Liên hệ hỗ trợ</span><span>↗</span></a>
+                            <a class="help-link" href=""><span>Điều khoản sử dụng</span><span>↗</span></a>
+                            <a class="help-link" href=""><span>Giới thiệu website</span><span>↗</span></a>
+                        </div>
+                        <div class="inline-row" style="margin-top:14px">
+                            <div><div class="row-title">Phiên bản hệ thống</div><div class="row-description">Bạn đang sử dụng phiên bản mới nhất.</div></div>
+                            <span class="version-tag">v1.0.0</span>
+                        </div>
+                    </section>
+                </form>
+                <p style="text-align:center;color:var(--muted);font-size:11px;margin:26px 0 0">© 2026 · Quản lý tài chính cá nhân dễ dàng hơn</p>
+            </div>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const form = document.getElementById("settings-form");
+        const toast = document.getElementById("toast");
+        const currentPassword = document.getElementById("current-password");
+        const password = document.getElementById("new-password");
+        const confirmation = document.getElementById("confirm-password");
+        const fullName = document.getElementById("full-name");
+        const phone = document.getElementById("phone");
+        const accountNameKey = "finmateUserName";
+        fullName.value = localStorage.getItem(accountNameKey)?.trim() || "";
+        const languageSelect = document.getElementById("language");
+        const languageStorageKey = "finmateLanguage";
+        const themeStorageKey = "finmateTheme";
+        const originalTitle = document.title;
+        const englishTranslations = {
+            "CÀI ĐẶT": "SETTINGS",
+            "Trang chủ": "Home",
+            "TRANG CHỦ": "HOME",
+            "LỊCH SỬ GIAO DỊCH": "TRANSACTION HISTORY",
+            "THỐNG KÊ BÁO CÁO": "STATISTICS & REPORTS",
+            "MỤC TIÊU TIẾT KIỆM": "SAVINGS GOALS",
+            "Điều hướng": "Navigation",
+            "Điều hướng chính": "Main navigation",
+            "Trang chủ đang được chuẩn bị.": "The home page is coming soon.",
+            "Lịch sử giao dịch đang được chuẩn bị.": "Transaction history is coming soon.",
+            "Thống kê báo cáo đang được chuẩn bị.": "Statistics and reports are coming soon.",
+            "Mục tiêu tiết kiệm đang được chuẩn bị.": "Savings goals are coming soon.",
+            "Không gian của bạn": "Your workspace",
+            "Điều hướng cài đặt": "Settings navigation",
+            "HỒ SƠ CÁ NHÂN": "PERSONAL PROFILE",
+            "BẢO MẬT": "SECURITY",
+            "THIẾT LẬP TÀI CHÍNH": "FINANCIAL SETTINGS",
+            "THÔNG BÁO": "NOTIFICATIONS",
+            "GIAO DIỆN": "APPEARANCE",
+            "QUẢN LÝ DỮ LIỆU": "DATA MANAGEMENT",
+            "HỖ TRỢ VÀ THÔNG TIN": "HELP & INFORMATION",
+            "Quản lý tài chính, sống an tâm.": "Manage your finances, live with peace of mind.",
+            "Tài khoản": "Account",
+            "Cài đặt": "Settings",
+            "Quản lý tài khoản và tùy chỉnh trải nghiệm của bạn.": "Manage your account and customize your experience.",
+            "Lưu thay đổi": "Save changes",
+            "Hồ sơ cá nhân": "Personal profile",
+            "Thông tin cá nhân của bạn.": "Your personal information.",
+            "Ảnh đại diện": "Profile picture",
+            "＋ Đổi ảnh đại diện": "＋ Change profile picture",
+            "JPG, PNG tối đa 5 MB": "JPG or PNG, up to 5 MB",
+            "Họ và tên": "Full name",
+            "Số điện thoại": "Phone number",
+            "Giới thiệu": "About me",
+            "Ví dụ: Nguyễn Văn An": "e.g., Nguyen Van An",
+            "Ví dụ: an.nguyen@email.com": "e.g., an.nguyen@email.com",
+            "Ví dụ: 0901234567": "e.g., 0901234567",
+            "Ví dụ: Một chút về bạn": "e.g., A little about you",
+            "Bảo mật": "Security",
+            "Bảo vệ tài khoản và quản lý các phiên đăng nhập.": "Protect your account and manage your sign-in sessions.",
+            "Mật khẩu hiện tại": "Current password",
+            "Mật khẩu mới": "New password",
+            "Xác nhận mật khẩu mới": "Confirm new password",
+            "Nhập mật khẩu hiện tại": "Enter your current password",
+            "Hiện": "Show",
+            "Ẩn": "Hide",
+            "Hiển thị mật khẩu": "Show password",
+            "Ẩn mật khẩu": "Hide password",
+            "Nhập mật khẩu hiện tại để đổi mật khẩu. Mật khẩu mới phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu đặc biệt; không được chứa khoảng trắng.": "Enter your current password to change it. The new password must be at least 8 characters and include uppercase and lowercase letters, a number, and a special character, with no spaces.",
+            "Vui lòng nhập mật khẩu hiện tại.": "Please enter your current password.",
+            "Vui lòng nhập mật khẩu mới.": "Please enter a new password.",
+            "Vui lòng xác nhận mật khẩu mới.": "Please confirm your new password.",
+            "Đổi mật khẩu cần kết nối với hệ thống tài khoản để xác minh mật khẩu hiện tại.": "Changing your password requires an account system to verify your current password.",
+            "Mật khẩu có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu đặc biệt, không chứa khoảng cách.": "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number, and a special character, with no spaces.",
+            "Mật khẩu xác nhận phải giống mật khẩu mới và đáp ứng cùng điều kiện bảo mật.": "Confirmation must match the new password and meet the same security requirements.",
+            "Nhập mật khẩu mới": "Enter a new password",
+            "Nhập lại mật khẩu mới": "Re-enter the new password",
+            "Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu đặc biệt; không được chứa khoảng trắng.": "Passwords must be at least 8 characters and include uppercase and lowercase letters, a number, and a special character. Spaces are not allowed.",
+            "Quản lý phiên đăng nhập": "Manage sign-in sessions",
+            "Thiết bị hiện tại: Windows · Phiên này": "Current device: Windows · This session",
+            "Bạn đang sử dụng phiên đăng nhập hiện tại.": "You are using the current sign-in session.",
+            "Xem phiên": "View sessions",
+            "Đăng xuất tài khoản": "Sign out",
+            "Đăng xuất khỏi tài khoản trên thiết bị này.": "Sign out of your account on this device.",
+            "Chức năng đăng xuất cần được kết nối với hệ thống tài khoản.": "Sign-out must be connected to the account system.",
+            "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản này không?": "Are you sure you want to sign out of this account?",
+            "Bạn có chắc chắn muốn xóa vĩnh viễn toàn bộ dữ liệu chi tiêu không? Thao tác này không thể hoàn tác.": "Are you sure you want to permanently delete all expense data? This action cannot be undone.",
+            "Thiết lập tài chính": "Financial settings",
+            "Cài đặt tiền tệ, số dư và ngân sách mặc định.": "Set your currency, balance, and default budget.",
+            "Đơn vị tiền tệ": "Currency",
+            "₫ Việt Nam đồng (VND)": "₫ Vietnamese dong (VND)",
+            "$ Đô la Mỹ (USD)": "$ US dollar (USD)",
+            "€ Euro (EUR)": "€ Euro (EUR)",
+            "Số dư ban đầu": "Opening balance",
+            "Ví dụ: 5 000 000": "e.g., 5 000 000",
+            "Số tiền hiện có khi bắt đầu sử dụng.": "Your available balance when you start using the app.",
+            "Ngân sách mặc định mỗi tháng": "Default monthly budget",
+            "Ví dụ: 10 000 000": "e.g., 10 000 000",
+            "Thông báo": "Notifications",
+            "Chọn những cập nhật bạn muốn nhận.": "Choose which updates you want to receive.",
+            "Thông báo vượt ngân sách": "Budget limit alerts",
+            "Nhắc bạn khi chi tiêu gần hoặc vượt giới hạn.": "Get reminded when your spending is near or over the limit.",
+            "Nhắc ghi chép chi tiêu": "Expense tracking reminders",
+            "Nhắc bạn cập nhật các khoản thu chi mỗi ngày.": "Remind me to update income and expenses each day.",
+            "Nhắc thanh toán hóa đơn": "Bill payment reminders",
+            "Nhận nhắc nhở trước ngày đến hạn thanh toán.": "Get reminders before bills are due.",
+            "Thông báo thu nhập": "Income notifications",
+            "Cập nhật khi có khoản thu nhập mới được ghi nhận.": "Get updates when new income is recorded.",
+            "Giao diện": "Appearance",
+            "Tùy chỉnh hiển thị trên thiết bị của bạn.": "Customize how the app looks on your device.",
+            "Chế độ hiển thị": "Display mode",
+            "Chế độ sáng": "Light mode",
+            "Sáng rõ, dễ theo dõi": "Bright and easy to read",
+            "Chế độ tối": "Dark mode",
+            "Dịu mắt khi thiếu sáng": "Easier on the eyes in low light",
+            "Ngôn ngữ": "Language",
+            "Tiếng Việt": "Vietnamese",
+            "Tùy chỉnh giao diện": "Customize appearance",
+            "Cá nhân hóa màu sắc và cách hiển thị.": "Personalize colors and display settings.",
+            "Tùy chỉnh giao diện sẽ sớm được cập nhật.": "Appearance customization is coming soon.",
+            "Tùy chỉnh": "Customize",
+            "Quản lý dữ liệu": "Data management",
+            "Xuất, sao lưu hoặc khôi phục dữ liệu chi tiêu của bạn.": "Export, back up, or restore your expense data.",
+            "Xuất dữ liệu chi tiêu": "Export expense data",
+            "Tải dữ liệu về máy dưới dạng Excel hoặc CSV.": "Download your data as an Excel or CSV file.",
+            "Chức năng xuất Excel cần được kết nối với dữ liệu chi tiêu.": "Excel export must be connected to your expense data.",
+            "Chức năng xuất CSV cần được kết nối với dữ liệu chi tiêu.": "CSV export must be connected to your expense data.",
+            "Sao lưu dữ liệu": "Back up data",
+            "Tạo bản sao lưu để giữ an toàn cho dữ liệu.": "Create a backup to keep your data safe.",
+            "Chức năng sao lưu cần được kết nối với hệ thống dữ liệu.": "Backup must be connected to the data system.",
+            "Tạo bản sao lưu": "Create backup",
+            "Khôi phục dữ liệu": "Restore data",
+            "Khôi phục dữ liệu từ một bản sao lưu trước đó.": "Restore data from a previous backup.",
+            "Chức năng khôi phục cần được kết nối với hệ thống dữ liệu.": "Restore must be connected to the data system.",
+            "Khôi phục": "Restore",
+            "Xóa dữ liệu chi tiêu": "Delete expense data",
+            "Xóa vĩnh viễn toàn bộ lịch sử thu chi của bạn.": "Permanently delete all your income and expense history.",
+            "Không thể xóa dữ liệu trong bản giao diện mẫu.": "Data cannot be deleted in this demo interface.",
+            "Xóa dữ liệu": "Delete data",
+            "Hỗ trợ và thông tin": "Help & information",
+            "Tìm hiểu thêm và nhận trợ giúp khi cần.": "Learn more and get help when you need it.",
+            "Hướng dẫn sử dụng": "User guide",
+            "Liên hệ hỗ trợ": "Contact support",
+            "Điều khoản sử dụng": "Terms of use",
+            "Giới thiệu website": "About this website",
+            "Phiên bản hệ thống": "System version",
+            "Bạn đang sử dụng phiên bản mới nhất.": "You are using the latest version.",
+            "© 2026 · Quản lý tài chính cá nhân dễ dàng hơn": "© 2026 · Personal finance management made easier",
+            "Mật khẩu không được chứa họ tên.": "Password must not contain your full name.",
+            "Mật khẩu không được chứa số điện thoại.": "Password must not contain your phone number.",
+            "Vui lòng nhập lại mật khẩu mới.": "Please confirm your new password.",
+            "Mật khẩu xác nhận chưa khớp.": "The passwords do not match.",
+            "Đã lưu thay đổi trên giao diện mẫu.": "Changes saved in the demo interface.",
+            "Vui lòng chọn ảnh hợp lệ có dung lượng tối đa 5 MB.": "Choose a valid image no larger than 5 MB.",
+            "Ảnh đại diện mới": "New profile picture",
+            "Mật khẩu cần ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu đặc biệt, không chứa khoảng trắng.": "Password must be at least 8 characters and include uppercase and lowercase letters, a number, and a special character. Spaces are not allowed.",
+            "Mật khẩu xác nhận cần đáp ứng đầy đủ điều kiện bảo mật.": "The confirmed password must meet all security requirements."
+        };
+        let currentLanguage = localStorage.getItem(languageStorageKey) === "en" ? "en" : "vi";
+        let toastTimer;
+
+        const staticTextNodes = [];
+        const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (textWalker.nextNode()) {
+            const node = textWalker.currentNode;
+            if (!node.nodeValue.trim() || node.parentElement.closest("script, style, #account-name, #sidebar-account-name, #toast")) continue;
+            staticTextNodes.push({ node, original: node.nodeValue });
+        }
+
+        const staticAttributes = [];
+        document.querySelectorAll("[aria-label], [placeholder], [title], [data-message], [data-confirm]").forEach((element) => {
+            ["aria-label", "placeholder", "title", "data-message", "data-confirm"].forEach((attribute) => {
+                const original = element.getAttribute(attribute);
+                if (original !== null) staticAttributes.push({ element, attribute, original });
+            });
+        });
+
+        function translateText(text) {
+            return currentLanguage === "en" ? englishTranslations[text] || text : text;
+        }
+
+        function applyLanguage(language) {
+            currentLanguage = language;
+            document.documentElement.lang = language;
+            document.title = translateText(originalTitle);
+            languageSelect.value = language;
+
+            staticTextNodes.forEach(({ node, original }) => {
+                const text = original.trim();
+                node.nodeValue = original.replace(text, translateText(text));
+            });
+            staticAttributes.forEach(({ element, attribute, original }) => {
+                element.setAttribute(attribute, translateText(original));
+            });
+            document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+                const input = document.getElementById(button.dataset.passwordToggle);
+                updatePasswordToggle(button, input);
+            });
+            document.querySelectorAll(".avatar-preview img, .mini-avatar img").forEach((image) => {
+                image.alt = translateText("Ảnh đại diện");
+            });
+        }
+
+        function applyTheme(theme) {
+            const selectedTheme = theme === "dark" ? "dark" : "light";
+            document.body.classList.toggle("dark", selectedTheme === "dark");
+            document.querySelectorAll('input[name="theme"]').forEach((input) => {
+                input.checked = input.value === selectedTheme;
+            });
+        }
+
+        function updatePasswordToggle(button, input) {
+            const isPasswordHidden = input.type === "password";
+            const label = isPasswordHidden ? "Hiển thị mật khẩu" : "Ẩn mật khẩu";
+            button.textContent = translateText(isPasswordHidden ? "Hiện" : "Ẩn");
+            button.setAttribute("aria-label", translateText(label));
+            button.title = translateText(label);
+        }
+
+        function updateAccountName() {
+            const savedName = localStorage.getItem(accountNameKey)?.trim();
+            const accountName = savedName || (currentLanguage === "en" ? "Account" : "Tài khoản");
+            const initials = savedName
+                ? accountName.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toLocaleUpperCase("vi")
+                : currentLanguage === "en" ? "AC" : "TK";
+
+            document.getElementById("account-name").textContent = accountName;
+            document.getElementById("sidebar-account-name").textContent = accountName;
+            [
+                document.getElementById("topbar-account-avatar"),
+                document.getElementById("sidebar-account-avatar"),
+                document.getElementById("avatar-preview")
+            ].forEach((avatar) => {
+                if (!avatar.querySelector("img")) avatar.textContent = initials;
+            });
+        }
+
+        function saveAccountName() {
+            const name = fullName.value.trim();
+            fullName.value = name;
+            if (name) {
+                localStorage.setItem(accountNameKey, name);
+            } else {
+                localStorage.removeItem(accountNameKey);
+            }
+            updateAccountName();
+        }
+
+        window.addEventListener("storage", (event) => {
+            if (event.key === accountNameKey) {
+                fullName.value = event.newValue?.trim() || "";
+                updateAccountName();
+            }
+            if (event.key === languageStorageKey) {
+                applyLanguage(event.newValue === "en" ? "en" : "vi");
+                updateAccountName();
+            }
+            if (event.key === themeStorageKey) applyTheme(event.newValue);
+        });
+
+        languageSelect.value = currentLanguage;
+        applyLanguage(currentLanguage);
+        applyTheme(localStorage.getItem(themeStorageKey));
+        updateAccountName();
+        languageSelect.addEventListener("change", () => {
+            applyLanguage(languageSelect.value);
+            localStorage.setItem(languageStorageKey, currentLanguage);
+            updateAccountName();
+        });
+
+        function formatAmountInput(input) {
+            const digitsBeforeCaret = input.value.slice(0, input.selectionStart).replace(/\D/g, "").length;
+            const digits = input.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+            const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+            let caret = 0;
+            let digitCount = 0;
+
+            input.value = formatted;
+            while (caret < formatted.length && digitCount < digitsBeforeCaret) {
+                if (/\d/.test(formatted[caret])) digitCount++;
+                caret++;
+            }
+            input.setSelectionRange(caret, caret);
+        }
+
+        document.querySelectorAll('#balance, #budget').forEach((input) => {
+            input.addEventListener("input", () => formatAmountInput(input));
+        });
+
+        function normalizeName(value) {
+            return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        }
+
+        function getPersonalInfoPasswordError() {
+            const normalizedPassword = normalizeName(password.value);
+            const normalizedName = normalizeName(fullName.value);
+            const phoneDigits = phone.value.replace(/\D/g, "");
+            const passwordDigits = password.value.replace(/\D/g, "");
+
+            if (normalizedName && normalizedPassword.includes(normalizedName)) {
+                return "Mật khẩu không được chứa họ tên.";
+            }
+            if (phoneDigits && passwordDigits.includes(phoneDigits)) {
+                return "Mật khẩu không được chứa số điện thoại.";
+            }
+            return "";
+        }
+
+        function validatePasswordConfirmation() {
+            password.setCustomValidity(translateText(getPersonalInfoPasswordError()));
+            if (password.value && !confirmation.value) {
+                confirmation.setCustomValidity(translateText("Vui lòng nhập lại mật khẩu mới."));
+            } else if (confirmation.value && password.value !== confirmation.value) {
+                confirmation.setCustomValidity(translateText("Mật khẩu xác nhận chưa khớp."));
+            } else {
+                confirmation.setCustomValidity("");
+            }
+        }
+
+        function syncPasswordChangeRequirements() {
+            const isChangingPassword = Boolean(currentPassword.value || password.value || confirmation.value);
+            [currentPassword, password, confirmation].forEach((input) => {
+                input.required = isChangingPassword;
+            });
+        }
+
+        [currentPassword, password, confirmation].forEach((input) => {
+            input.addEventListener("input", syncPasswordChangeRequirements);
+        });
+        password.addEventListener("input", validatePasswordConfirmation);
+        confirmation.addEventListener("input", validatePasswordConfirmation);
+        fullName.addEventListener("input", validatePasswordConfirmation);
+        phone.addEventListener("input", validatePasswordConfirmation);
+
+        function showToast(message) {
+            toast.textContent = translateText(message);
+            toast.classList.add("visible");
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2800);
+        }
+
+        document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+            const input = document.getElementById(button.dataset.passwordToggle);
+            button.addEventListener("click", () => {
+                input.type = input.type === "password" ? "text" : "password";
+                updatePasswordToggle(button, input);
+            });
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const isChangingPassword = Boolean(currentPassword.value || password.value || confirmation.value);
+            if (isChangingPassword) {
+                const missingPassword = [
+                    [currentPassword, "Vui lòng nhập mật khẩu hiện tại."],
+                    [password, "Vui lòng nhập mật khẩu mới."],
+                    [confirmation, "Vui lòng xác nhận mật khẩu mới."]
+                ].find(([input]) => !input.value);
+                if (missingPassword) {
+                    const [input, message] = missingPassword;
+                    input.setCustomValidity(translateText(message));
+                    input.reportValidity();
+                    input.setCustomValidity("");
+                    return;
+                }
+
+                password.setCustomValidity("");
+                confirmation.setCustomValidity("");
+
+                const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$/;
+
+                if (!passwordPattern.test(password.value)) {
+                    password.setCustomValidity(translateText("Mật khẩu cần ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu đặc biệt, không chứa khoảng trắng."));
+                    password.reportValidity();
+                    password.setCustomValidity("");
+                    return;
+                }
+                const personalInfoError = getPersonalInfoPasswordError();
+                if (personalInfoError) {
+                    password.setCustomValidity(translateText(personalInfoError));
+                    password.reportValidity();
+                    password.setCustomValidity("");
+                    return;
+                }
+                if (!passwordPattern.test(confirmation.value)) {
+                    confirmation.setCustomValidity(translateText("Mật khẩu xác nhận cần đáp ứng đầy đủ điều kiện bảo mật."));
+                    confirmation.reportValidity();
+                    confirmation.setCustomValidity("");
+                    return;
+                }
+                if (password.value !== confirmation.value) {
+                    confirmation.setCustomValidity(translateText("Mật khẩu xác nhận chưa khớp."));
+                    confirmation.reportValidity();
+                    confirmation.setCustomValidity("");
+                    return;
+                }
+            }
+            saveAccountName();
+            if (isChangingPassword) {
+                currentPassword.value = "";
+                password.value = "";
+                confirmation.value = "";
+                syncPasswordChangeRequirements();
+                validatePasswordConfirmation();
+                showToast("Đổi mật khẩu cần kết nối với hệ thống tài khoản để xác minh mật khẩu hiện tại.");
+                return;
+            }
+            showToast("Đã lưu thay đổi trên giao diện mẫu.");
+        });
+
+        document.querySelectorAll('input[name="theme"]').forEach((input) => {
+            input.addEventListener("change", () => {
+                if (!input.checked) return;
+                applyTheme(input.value);
+                localStorage.setItem(themeStorageKey, input.value);
+            });
+        });
+
+        document.getElementById("avatar-upload").addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+                showToast("Vui lòng chọn ảnh hợp lệ có dung lượng tối đa 5 MB.");
+                event.target.value = "";
+                return;
+            }
+            const reader = new FileReader();
+            reader.addEventListener("load", () => {
+                [
+                    document.getElementById("avatar-preview"),
+                    document.getElementById("topbar-account-avatar"),
+                    document.getElementById("sidebar-account-avatar")
+                ].forEach((avatar) => {
+                    avatar.textContent = "";
+                    const image = document.createElement("img");
+                    image.src = reader.result;
+                    image.alt = translateText("Ảnh đại diện");
+                    avatar.appendChild(image);
+                });
+            });
+            reader.readAsDataURL(file);
+        });
+
+        document.querySelectorAll("[data-message]").forEach((element) => {
+            element.addEventListener("click", (event) => {
+                if (element.tagName === "A") event.preventDefault();
+                if (element.dataset.confirm && !window.confirm(translateText(element.dataset.confirm))) return;
+                showToast(element.dataset.message);
+            });
+        });
+
+        document.querySelectorAll(".nav-link").forEach((link) => {
+            link.addEventListener("click", (event) => {
+                if (link.getAttribute("href") === "#") {
+                    event.preventDefault();
+                    return;
+                }
+                document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
+                link.classList.add("active");
+
+                const section = document.querySelector(link.getAttribute("href"));
+                if (section && section.classList.contains("settings-section")) {
+                    section.classList.remove("collapsed");
+                    section.querySelector(".section-heading").setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+
+        document.querySelectorAll(".settings-section").forEach((section) => {
+            const heading = section.querySelector(".section-heading");
+            const toggleSection = () => {
+                const expanded = section.classList.toggle("collapsed") === false;
+                heading.setAttribute("aria-expanded", String(expanded));
+            };
+
+            heading.addEventListener("click", toggleSection);
+            heading.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggleSection();
+                }
+            });
+        });
+
+        form.addEventListener("invalid", (event) => {
+            const section = event.target.closest(".settings-section");
+            if (section) {
+                section.classList.remove("collapsed");
+                section.querySelector(".section-heading").setAttribute("aria-expanded", "true");
+            }
+        }, true);
+    </script>
+</body>
+</html>
