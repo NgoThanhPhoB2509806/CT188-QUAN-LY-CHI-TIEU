@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mục tiêu tiết kiệm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="header-top">
+            <div>
+                <p class="sub-title">QUẢN LÝ TÀI CHÍNH CÁ NHÂN</p>
+                <h1>Mục tiêu tiết kiệm</h1>
+            </div>
+            <div class="header-actions">
+                <div class="month-picker" id="currentMonth"></div>
+                <button class="btn-primary" onclick="openModal()">+ Tạo mục tiêu</button>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-label">Tổng đã tiết kiệm</div>
+                <div class="summary-value" id="totalSaved">0 đ</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Tổng mục tiêu</div>
+                <div class="summary-value" id="totalTarget">0 đ</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Tiến độ chung</div>
+                <div class="summary-value" id="overallPercent">0%</div>
+                <div class="summary-sub" id="goalCountText">0 mục tiêu</div>
+            </div>
+        </div>
+
+        <div class="section-intro">
+            <h2>Khoản tiết kiệm của bạn</h2>
+            <p>Chia mục tiêu lớn thành những bước nhỏ.</p>
+        </div>
+
+        <div class="goal-list" id="goalContainer"></div>
+    </div>
+    <div id="goalModal" class="modal" onclick="handleOutsideClick(event, 'goalModal')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Thêm Mục Tiêu Mới</h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label for="goalName">Tên mục tiêu:</label>
+                    <input type="text" id="goalName" placeholder="Ví dụ: Mua đàn guitar, mua quần áo..." required>
+                </div>
+                <div class="form-group">
+                    <label for="targetAmount">Số tiền mục tiêu (VNĐ):</label>
+                    <input type="number" id="targetAmount" min="1" step="any" placeholder="Ví dụ: 1000000" required>
+                </div>
+                <div class="form-group">
+                    <label for="currentAmount">Số tiền hiện tại (VNĐ):</label>
+                    <input type="number" id="currentAmount" min="0" step="any" value="0" placeholder="0" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Hủy</button>
+                    <button type="submit" class="btn-primary">Tạo mục tiêu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="depositModal" class="modal" onclick="handleOutsideClick(event, 'depositModal')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="depositModalTitle">Cập nhật tiết kiệm</h3>
+                <span class="close-btn" onclick="closeDepositModal()">&times;</span>
+            </div>
+            <form id="depositForm">
+                <div class="form-group">
+                    <label for="depositAmount">Số tiền cộng thêm (VNĐ):</label>
+                    <input type="number" id="depositAmount" min="1" step="any" placeholder="Nhập số tiền muốn thêm..." required>
+                </div>
+                <div class="quick-amounts">
+                    <button type="button" class="btn-quick" onclick="addQuickAmount(100000)">+100.000 đ</button>
+                    <button type="button" class="btn-quick" onclick="addQuickAmount(500000)">+500.000 đ</button>
+                    <button type="button" class="btn-quick" onclick="addQuickAmount(1000000)">+1.000.000 đ</button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeDepositModal()">Hủy</button>
+                    <button type="submit" class="btn-primary">Xác nhận cộng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
