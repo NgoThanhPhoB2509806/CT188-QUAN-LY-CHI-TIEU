@@ -1,14 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style_LSGD.css">
     <title>Lịch sử giao dịch</title>
-
+    <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/sidebar.css">
 </head>
 <body>
- <main class="container">
+    <aside class="shared-sidebar">
+        <a class="shared-brand" href="index.html">
+            <span class="shared-brand-mark">E</span>
+            <span>Expense Manager</span>
+        </a>
+        <p class="shared-nav-title">MENU CHÍNH</p>
+        <nav class="shared-nav" aria-label="Điều hướng chính">
+            <a class="shared-nav-link" href="index.html">⌂ <span>Tổng quan</span></a>
+            <a class="shared-nav-link active" href="LSGD.html">↕ <span>Lịch sử giao dịch</span></a>
+            <a class="shared-nav-link" href="BCTK.html">▤ <span>Thống kê báo cáo</span></a>
+            <a class="shared-nav-link" href="MTTK.html">◎ <span>Mục tiêu tiết kiệm</span></a>
+            <a class="shared-nav-link" href="settings.html">⚙ <span>Cài đặt</span></a>
+        </nav>
+    </aside>
+
+    <div class="page-with-sidebar">
+    <main class="container">
         <header class="page-header">
             <div>
                 <h1>Lịch sử giao dịch</h1>
@@ -97,6 +114,7 @@
             </p>
         </section>
     </main>
+    </div>
 
     <!-- Popup xem chi tiết và chỉnh sửa giao dịch -->
     <div id="transactionPopup" class="popup hidden">
