@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style_LSGD.css">
+    <title>Lịch sử giao dịch</title>
+
+</head>
+<body>
+ <main class="container">
+        <header class="page-header">
+            <div>
+                <h1>Lịch sử giao dịch</h1>
+                <p>Xem và quản lý các khoản thu chi của bạn.</p>
+            </div>
+            <a href="BCTK.html">Báo cáo thống kê</a>
+        </header>
+
+        <button id="addButton" class="primary-button" type="button">
+            + Thêm giao dịch
+        </button>
+
+        <section class="summary">
+            <article class="summary-card">
+                <span>Tổng thu</span>
+                <strong id="incomeTotal">0 ₫</strong>
+            </article>
+            <article class="summary-card">
+                <span>Tổng chi</span>
+                <strong id="expenseTotal">0 ₫</strong>
+            </article>
+            <article class="summary-card">
+                <span>Số dư</span>
+                <strong id="balanceTotal">0 ₫</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Tìm và lọc giao dịch</h2>
+
+            <div class="filters">
+                <input id="searchInput" type="search"
+                       placeholder="Tìm theo mô tả hoặc danh mục">
+
+                <label>
+                    Từ ngày
+                    <input id="startDate" type="date">
+                </label>
+
+                <label>
+                    Đến ngày
+                    <input id="endDate" type="date">
+                </label>
+
+                <label>
+                    Loại giao dịch
+                    <select id="typeFilter">
+                        <option value="all">Tất cả</option>
+                        <option value="income">Thu</option>
+                        <option value="expense">Chi</option>
+                    </select>
+                </label>
+
+                <label>
+                    Danh mục
+                    <select id="categoryFilter">
+                        <option value="all">Tất cả danh mục</option>
+                    </select>
+                </label>
+
+                <button id="resetButton" type="button">Xóa bộ lọc</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Danh sách giao dịch</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ngày</th>
+                            <th>Danh mục</th>
+                            <th>Mô tả</th>
+                            <th>Loại</th>
+                            <th class="text-right">Số tiền</th>
+                            <th>Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                Không tìm thấy giao dịch nào.
+            </p>
+        </section>
+    </main>
+
+    <!-- Popup xem chi tiết và chỉnh sửa giao dịch -->
+    <div id="transactionPopup" class="popup hidden">
+        <section class="popup-content">
+            <button id="closePopupButton" class="close-button"
+                    type="button" aria-label="Đóng popup">×</button>
+
+            <div id="detailView">
+                <h2>Chi tiết giao dịch</h2>
+
+                <p>Ngày: <strong id="detailDate"></strong></p>
+                <p>Loại: <strong id="detailType"></strong></p>
+                <p>Danh mục: <strong id="detailCategory"></strong></p>
+                <p>Mô tả: <strong id="detailDescription"></strong></p>
+                <p>Số tiền: <strong id="detailAmount"></strong></p>
+
+                <div class="popup-actions">
+                    <button id="editButton" class="primary-button" type="button">
+                        Sửa
+                    </button>
+                    <button id="deleteButton" class="delete-button" type="button">
+                        Xóa
+                    </button>
+                </div>
+            </div>
+
+            <div id="editView" class="hidden">
+                <h2 id="formTitle">Thêm giao dịch</h2>
+
+                <form id="transactionForm">
+                    <label for="transactionDate">Ngày</label>
+                    <input id="transactionDate" type="date" required>
+
+                    <label for="transactionType">Loại giao dịch</label>
+                    <select id="transactionType" required>
+                        <option value="expense">Chi</option>
+                        <option value="income">Thu</option>
+                    </select>
+
+                    <label for="transactionCategory">Danh mục</label>
+                    <input id="transactionCategory" type="text"
+                           placeholder="Ví dụ: Ăn uống" required>
+
+                    <label for="transactionDescription">Mô tả</label>
+                    <input id="transactionDescription" type="text"
+                           placeholder="Ví dụ: Ăn trưa">
+
+                    <label for="transactionAmount">Số tiền (VNĐ)</label>
+                    <input id="transactionAmount" type="number"
+                           min="1" required>
+
+                    <div class="popup-actions">
+                        <button id="cancelEditButton" type="button">
+                            Hủy
+                        </button>
+                        <button class="primary-button" type="submit">
+                            Lưu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app_LSGD.js"></script>
+</body>
+</html>
