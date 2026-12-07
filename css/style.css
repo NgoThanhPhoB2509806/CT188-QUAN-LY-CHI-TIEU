@@ -33,7 +33,7 @@ a {
 
 .container {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -101,15 +101,16 @@ main {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
 }
 
 .navbar ul li a {
     display: block;
     color: #ffffff;
     text-decoration: none;
-    padding: 8px 14px;
+    padding: 8px 10px;
     border-radius: 5px;
+    font-size: 13.5px;
     font-weight: bold;
     white-space: nowrap;
 }
@@ -395,7 +396,69 @@ label {
     color: #555555;
 }
 
-/* Muc tieu tiet kiem (index.html) */
+/* Trang chu (index.html) */
+.home-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.home-grid .panel {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.home-table {
+    min-width: 460px;
+}
+
+.home-goal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home-goal-item {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #f8fafc;
+}
+
+.home-goal-item.completed {
+    border-color: #15803d;
+}
+
+.home-goal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.home-goal-head strong {
+    word-break: break-word;
+}
+
+.home-goal-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #555555;
+}
+
+.home-goal-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Muc tieu tiet kiem (goals.html) */
 .section-intro {
     margin-bottom: 12px;
 }
@@ -881,6 +944,93 @@ td {
     display: block;
 }
 
+/* Dang nhap & Dang ky (tham khao movie) */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 480px;
+    background-color: #ffffff;
+    border: 1px solid #d5dbe3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+}
+
+.form {
+    width: 100%;
+    padding: 28px;
+}
+
+.form-box h2 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.input-box {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.input-box.invalid {
+    border: 2px solid #b91c1c;
+    background-color: #fee2e2;
+}
+
+.error-mess {
+    display: block;
+    color: #b91c1c;
+    font-size: 13px;
+    margin-top: 3px;
+    min-height: 16px;
+}
+
+.form-check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.form-check-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 15px;
+}
+
+.alr-have-acc {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.alr-have-acc a {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.alr-have-acc a:hover {
+    text-decoration: underline;
+}
+
 /* Dark mode */
 body.dark {
     background-color: #0f172a;
@@ -895,6 +1045,8 @@ body.dark #footer {
 body.dark .summary-card,
 body.dark .panel,
 body.dark .goal-card,
+body.dark .home-goal-item,
+body.dark .form-box,
 body.dark .empty-state,
 body.dark .modal-content,
 body.dark .month-badge,
@@ -953,6 +1105,7 @@ body.dark .panel-sub,
 body.dark .section-intro p,
 body.dark .card-info,
 body.dark .card-bottom,
+body.dark .home-goal-foot,
 body.dark .empty-message,
 body.dark .row-desc,
 body.dark .table-footer,
@@ -1029,8 +1182,17 @@ body.dark input::placeholder {
     color: #94a3b8;
 }
 
+body.dark .input-box.invalid {
+    background-color: #450a0a;
+    border-color: #f87171;
+}
+
+body.dark .error-mess {
+    color: #fca5a5;
+}
+
 /* Responsive */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
     .header-inner {
         flex-wrap: wrap;
     }
@@ -1064,12 +1226,15 @@ body.dark input::placeholder {
     .header-user {
         display: none;
     }
+}
 
+@media (max-width: 960px) {
     .summary-grid-4,
     .filters-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .home-grid,
     .charts-grid {
         grid-template-columns: 1fr;
     }

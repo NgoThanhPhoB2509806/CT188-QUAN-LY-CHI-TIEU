@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập | Quản lý chi tiêu</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img class="logo-icon" src="images/logo.png" alt="Logo Quản lý chi tiêu" width="44" height="44">
+                    <span>Quản lý chi tiêu</span>
+                </a>
+                <button type="button" class="menu-icon" onclick="toggleMenu()" aria-label="Mở menu">&#9776;</button>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="login.html" class="active">Đăng nhập</a></li>
+                    <li><a href="register.html">Đăng ký</a></li>
+                    <li><a href="settings.html">Cài đặt</a></li>
+                </ul>
+            </nav>
+
+            <a href="settings.html" class="header-user" title="Hồ sơ cá nhân">
+                <span class="user-avatar" id="headerUserAvatar">TK</span>
+                <span id="headerUserName">Tài khoản</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="form-container">
+                <div class="form-box">
+                    <div class="form">
+                        <h2>Đăng nhập</h2>
+                        <div id="loginError" class="alert-box error hidden"></div>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="login-username" class="form-label">Tài khoản</label>
+                                <input class="input-box" type="text" placeholder="Tên đăng nhập" id="login-username" name="userName">
+                                <span class="error-mess"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="login-password" class="form-label">Mật khẩu</label>
+                                <input class="input-box" type="password" placeholder="Mật khẩu" id="login-password" name="password">
+                                <span class="error-mess"></span>
+                            </div>
+
+                            <div class="form-check-row">
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Ghi nhớ tôi</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+                        </form>
+
+                        <div class="alr-have-acc">
+                            <p>Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer">
+        <div class="container footer-nav">
+            <div>
+                <h3>Quản lý chi tiêu</h3>
+                <p>Ứng dụng ghi chép thu chi hằng ngày, theo dõi mục tiêu tiết kiệm và xem báo cáo cá nhân.</p>
+            </div>
+            <div>
+                <h3>Chức năng</h3>
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="settings.html">Cài đặt</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Tài khoản</h3>
+                <ul>
+                    <li><a href="login.html">Đăng nhập</a></li>
+                    <li><a href="register.html">Đăng ký</a></li>
+                    <li>Đồ án môn CT188 - Nhập môn Lập trình Web</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+</body>
+</html>

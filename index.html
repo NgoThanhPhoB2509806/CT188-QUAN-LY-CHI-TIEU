@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mục tiêu tiết kiệm | Quản lý chi tiêu</title>
+    <title>Trang chủ | Quản lý chi tiêu</title>
     <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -20,9 +20,12 @@
 
             <nav class="navbar">
                 <ul>
-                    <li><a href="index.html" class="active">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="index.html" class="active">Trang chủ</a></li>
+                    <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
                     <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
                     <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="login.html">Đăng nhập</a></li>
+                    <li><a href="register.html">Đăng ký</a></li>
                     <li><a href="settings.html">Cài đặt</a></li>
                 </ul>
             </nav>
@@ -38,41 +41,112 @@
         <div class="container">
             <div class="page-header">
                 <div>
-                    <h1>Mục tiêu tiết kiệm</h1>
-                    <p class="page-subtitle">Theo dõi và cập nhật các khoản tiết kiệm của bạn.</p>
+                    <h1>Xin chào, <span id="homeUserName">Bạn</span></h1>
+                    <p class="page-subtitle" id="homeCurrentMonth">Tổng quan thu chi và tiết kiệm cá nhân.</p>
                 </div>
                 <div class="header-actions">
-                    <div class="month-badge" id="currentMonth"></div>
-                    <button type="button" class="btn btn-primary" onclick="openModal()">+ Tạo mục tiêu</button>
+                    <button type="button" class="btn btn-primary" onclick="openQuickTxModal()">+ Thêm giao dịch nhanh</button>
                 </div>
             </div>
 
             <div id="storageError" class="alert-box error hidden"></div>
 
-            <section class="summary-grid">
+            <section class="summary-grid summary-grid-4">
                 <div class="summary-card">
-                    <div class="summary-label">Tổng đã tiết kiệm</div>
-                    <div class="summary-value" id="totalSaved">0 đ</div>
+                    <div class="summary-label">Số dư hiện tại</div>
+                    <div class="summary-value balance-text" id="homeBalance">0 đ</div>
+                    <div class="summary-sub">Tổng thu - tổng chi</div>
                 </div>
                 <div class="summary-card">
-                    <div class="summary-label">Tổng mục tiêu</div>
-                    <div class="summary-value" id="totalTarget">0 đ</div>
+                    <div class="summary-label">Thu tháng này</div>
+                    <div class="summary-value income-text" id="homeMonthIncome">0 đ</div>
+                    <div class="summary-sub" id="homeMonthLabel1">Tháng hiện tại</div>
                 </div>
                 <div class="summary-card">
-                    <div class="summary-label">Tiến độ chung</div>
-                    <div class="summary-value" id="overallPercent">0%</div>
-                    <div class="summary-sub" id="goalCountText">0 mục tiêu</div>
+                    <div class="summary-label">Chi tháng này</div>
+                    <div class="summary-value expense-text" id="homeMonthExpense">0 đ</div>
+                    <div class="summary-sub" id="homeMonthLabel2">Tháng hiện tại</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Đã tiết kiệm</div>
+                    <div class="summary-value" id="homeTotalSaved">0 đ</div>
+                    <div class="summary-sub" id="homeGoalCountText">0 mục tiêu</div>
                 </div>
             </section>
 
-            <div class="section-intro">
-                <h2>Khoản tiết kiệm của bạn</h2>
-                <p>Danh sách các khoản tiết kiệm bạn đang theo dõi.</p>
-            </div>
+            <section class="home-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>5 giao dịch gần nhất</h2>
+                        <a href="LSGD.html" class="btn-link">Xem tất cả</a>
+                    </div>
 
-            <div class="goal-list" id="goalContainer"></div>
+                    <div class="table-scroll">
+                        <table class="home-table">
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Danh mục</th>
+                                    <th>Mô tả</th>
+                                    <th class="text-right">Số tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionList"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="homeEmptyTx" class="empty-message">Chưa có giao dịch nào.</p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Mục tiêu tiết kiệm</h2>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">+ Tạo</button>
+                    </div>
+
+                    <div id="homeGoalList" class="home-goal-list"></div>
+                </div>
+            </section>
         </div>
     </main>
+
+    <div id="quickTxModal" class="modal" onclick="handleOutsideClick(event, 'quickTxModal')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Thêm giao dịch nhanh</h3>
+                <button type="button" class="close-btn" onclick="closeQuickTxModal()" aria-label="Đóng">&times;</button>
+            </div>
+            <form id="quickTxForm">
+                <div class="form-group">
+                    <label for="quickTxDate">Ngày</label>
+                    <input type="date" id="quickTxDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="quickTxType">Loại giao dịch</label>
+                    <select id="quickTxType" required>
+                        <option value="expense">Chi tiêu</option>
+                        <option value="income">Thu nhập</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quickTxCategory">Danh mục</label>
+                    <input type="text" id="quickTxCategory" placeholder="Ví dụ: Ăn uống" required>
+                </div>
+                <div class="form-group">
+                    <label for="quickTxDescription">Mô tả</label>
+                    <input type="text" id="quickTxDescription" placeholder="Ví dụ: Ăn trưa">
+                </div>
+                <div class="form-group">
+                    <label for="quickTxAmount">Số tiền</label>
+                    <input type="number" id="quickTxAmount" min="1" step="1" placeholder="Ví dụ: 50000" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeQuickTxModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu giao dịch</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <div id="goalModal" class="modal" onclick="handleOutsideClick(event, 'goalModal')">
         <div class="modal-content">
@@ -134,17 +208,19 @@
             <div>
                 <h3>Chức năng</h3>
                 <ul>
-                    <li><a href="index.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
                     <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
                     <li><a href="BCTK.html">Báo cáo thống kê</a></li>
                     <li><a href="settings.html">Cài đặt</a></li>
                 </ul>
             </div>
             <div>
-                <h3>Thông tin</h3>
+                <h3>Tài khoản</h3>
                 <ul>
+                    <li><a href="login.html">Đăng nhập</a></li>
+                    <li><a href="register.html">Đăng ký</a></li>
                     <li>Đồ án môn CT188 - Nhập môn Lập trình Web</li>
-                    <li>Dữ liệu lưu trực tiếp trên trình duyệt</li>
                 </ul>
             </div>
         </div>

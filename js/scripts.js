@@ -4,6 +4,9 @@ const TX_KEY = "transactions";
 const SETTINGS_KEY = "qlct_settings";
 const THEME_KEY = "qlct_theme";
 const NAME_KEY = "qlct_user_name";
+const USERS_KEY = "qlct_users";
+const CURRENT_USER_KEY = "qlct_current_user";
+const REMEMBER_USER_KEY = "qlct_remember_user";
 
 // Hàm dùng chung cho tất cả các trang
 function toggleMenu() {
@@ -93,9 +96,16 @@ function applyTheme(theme) {
     document.body.classList.toggle("dark", theme === "dark");
 }
 
+function getUserDisplayName() {
+    var settings = readJson(SETTINGS_KEY, {});
+    var currentUser = readJson(CURRENT_USER_KEY, null);
+    var name = String(settings.fullName || localStorage.getItem(NAME_KEY) || (currentUser && currentUser.username) || "").trim();
+    return name;
+}
+
 function updateHeaderUser() {
     var settings = readJson(SETTINGS_KEY, {});
-    var savedName = String(settings.fullName || localStorage.getItem(NAME_KEY) || "").trim();
+    var savedName = getUserDisplayName();
     var displayName = savedName || "Tài khoản";
     var initials = savedName
         ? savedName.split(/\s+/).map(function (p) { return p[0]; }).join("").slice(0, 2).toUpperCase()
@@ -205,10 +215,109 @@ function handleOutsideClick(event, modalId) {
     if (event.target.id === modalId) {
         if (modalId === "goalModal") closeModal();
         if (modalId === "depositModal") closeDepositModal();
+        if (modalId === "quickTxModal") closeQuickTxModal();
     }
 }
 
+function loadGoalsList() {
+    var raw = localStorage.getItem(GOALS_KEY);
+    if (raw === null) {
+        goals = [{ id: 1, name: "Quỹ dự phòng", targetAmount: 10000000, currentAmount: 2500000 }];
+        return;
+    }
+    var parsed = readJson(GOALS_KEY, [], "storageError");
+    goals = Array.isArray(parsed) ? parsed.filter(function (g) {
+        return g && String(g.name || "").trim() &&
+            Number.isFinite(Number(g.targetAmount)) && Number(g.targetAmount) > 0 &&
+            Number.isFinite(Number(g.currentAmount)) && Number(g.currentAmount) >= 0;
+    }).map(function (g, idx) {
+        return {
+            id: g.id !== undefined && g.id !== null && g.id !== "" ? g.id : Date.now() + idx,
+            name: String(g.name).trim(),
+            targetAmount: Number(g.targetAmount),
+            currentAmount: Number(g.currentAmount)
+        };
+    }) : [];
+}
+
+function calcGoalPercent(current, target) {
+    var isCompleted = current >= target && target > 0;
+    var rawPercent = target > 0 ? Math.floor((current / target) * 100) : 0;
+    return isCompleted ? 100 : Math.min(Math.max(rawPercent, 0), 99);
+}
+
+function renderHomeGoals() {
+    var listEl = document.getElementById("homeGoalList");
+    if (!listEl) return;
+
+    var totalSaved = 0;
+    for (var i = 0; i < goals.length; i++) {
+        totalSaved += Number(goals[i].currentAmount) || 0;
+    }
+    var savedEl = document.getElementById("homeTotalSaved");
+    var countEl = document.getElementById("homeGoalCountText");
+    if (savedEl) savedEl.textContent = formatMoney(totalSaved);
+    if (countEl) countEl.textContent = goals.length + " mục tiêu";
+
+    listEl.innerHTML = "";
+    if (goals.length === 0) {
+        var empty = document.createElement("p");
+        empty.className = "empty-message";
+        empty.textContent = "Chưa có mục tiêu tiết kiệm nào.";
+        listEl.appendChild(empty);
+        return;
+    }
+
+    goals.forEach(function (goal) {
+        var current = Number(goal.currentAmount) || 0;
+        var target = Number(goal.targetAmount) || 0;
+        var isCompleted = current >= target && target > 0;
+        var percent = calcGoalPercent(current, target);
+
+        var item = document.createElement("div");
+        item.className = "home-goal-item" + (isCompleted ? " completed" : "");
+
+        var head = document.createElement("div");
+        head.className = "home-goal-head";
+        var title = document.createElement("strong");
+        title.textContent = goal.name;
+        var badge = document.createElement("span");
+        badge.className = "badge-percent" + (isCompleted ? " completed" : "");
+        badge.textContent = isCompleted ? "Hoàn thành" : percent + "%";
+        head.appendChild(title);
+        head.appendChild(badge);
+
+        var barWrap = document.createElement("div");
+        barWrap.className = "progress-container";
+        var bar = document.createElement("div");
+        bar.className = "progress-bar" + (isCompleted ? " completed" : "");
+        bar.style.width = percent + "%";
+        barWrap.appendChild(bar);
+
+        var foot = document.createElement("div");
+        foot.className = "home-goal-foot";
+        var moneyText = document.createElement("span");
+        moneyText.textContent = formatMoney(current) + " / " + formatMoney(target);
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sm";
+        btn.textContent = "+ Cập nhật";
+        btn.onclick = function () { openDepositModal(goal.id); };
+
+        foot.appendChild(moneyText);
+        foot.appendChild(btn);
+
+        item.appendChild(head);
+        item.appendChild(barWrap);
+        item.appendChild(foot);
+        listEl.appendChild(item);
+    });
+}
+
 function renderGoals() {
+    renderHomeGoals();
+
     var container = document.getElementById("goalContainer");
     if (!container) return;
     container.innerHTML = "";
@@ -333,30 +442,16 @@ function deleteGoal(id) {
 }
 
 function initGoalsPage() {
-    var container = document.getElementById("goalContainer");
-    if (!container) return;
+    var hasGoalModal = document.getElementById("goalModal");
+    if (!hasGoalModal) return;
 
-    var raw = localStorage.getItem(GOALS_KEY);
-    if (raw === null) {
-        goals = [{ id: 1, name: "Quỹ dự phòng", targetAmount: 10000000, currentAmount: 2500000 }];
-    } else {
-        var parsed = readJson(GOALS_KEY, [], "storageError");
-        goals = Array.isArray(parsed) ? parsed.filter(function (g) {
-            return g && String(g.name || "").trim() &&
-                Number.isFinite(Number(g.targetAmount)) && Number(g.targetAmount) > 0 &&
-                Number.isFinite(Number(g.currentAmount)) && Number(g.currentAmount) >= 0;
-        }).map(function (g, idx) {
-            return {
-                id: g.id !== undefined && g.id !== null && g.id !== "" ? g.id : Date.now() + idx,
-                name: String(g.name).trim(),
-                targetAmount: Number(g.targetAmount),
-                currentAmount: Number(g.currentAmount)
-            };
-        }) : [];
-    }
+    loadGoalsList();
 
     var now = new Date();
-    document.getElementById("currentMonth").textContent = "Tháng " + (now.getMonth() + 1) + "/" + now.getFullYear();
+    var monthBadge = document.getElementById("currentMonth");
+    if (monthBadge) {
+        monthBadge.textContent = "Tháng " + (now.getMonth() + 1) + "/" + now.getFullYear();
+    }
 
     document.getElementById("goalForm").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -398,9 +493,131 @@ function initGoalsPage() {
         if (e.key !== "Escape") return;
         if (document.getElementById("goalModal").classList.contains("open")) closeModal();
         if (document.getElementById("depositModal").classList.contains("open")) closeDepositModal();
+        var quickModal = document.getElementById("quickTxModal");
+        if (quickModal && quickModal.classList.contains("open")) closeQuickTxModal();
     });
 
     renderGoals();
+}
+
+// Trang chủ (index.html)
+function openQuickTxModal() {
+    var modal = document.getElementById("quickTxModal");
+    var form = document.getElementById("quickTxForm");
+    if (!modal || !form) return;
+    form.reset();
+    document.getElementById("quickTxDate").value = toDateString(new Date());
+    document.getElementById("quickTxType").value = "expense";
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeQuickTxModal() {
+    var modal = document.getElementById("quickTxModal");
+    var form = document.getElementById("quickTxForm");
+    if (!modal || !form) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    form.reset();
+}
+
+function renderHomeDashboard() {
+    var recentEl = document.getElementById("recentTransactionList");
+    if (!recentEl) return;
+
+    var userName = getUserDisplayName() || "Bạn";
+    document.getElementById("homeUserName").textContent = userName;
+
+    var now = new Date();
+    var monthLabel = "Tháng " + (now.getMonth() + 1) + "/" + now.getFullYear();
+    var monthPrefix = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    document.getElementById("homeCurrentMonth").textContent = "Tổng quan thu chi và tiết kiệm " + monthLabel.toLowerCase() + ".";
+    document.getElementById("homeMonthLabel1").textContent = monthLabel;
+    document.getElementById("homeMonthLabel2").textContent = monthLabel;
+
+    var transactions = getValidTransactions("storageError");
+    var totalIncome = 0;
+    var totalExpense = 0;
+    var monthIncome = 0;
+    var monthExpense = 0;
+
+    for (var i = 0; i < transactions.length; i++) {
+        var tx = transactions[i];
+        var isThisMonth = tx.date.slice(0, 7) === monthPrefix;
+        if (tx.type === "income") {
+            totalIncome += tx.amount;
+            if (isThisMonth) monthIncome += tx.amount;
+        } else {
+            totalExpense += tx.amount;
+            if (isThisMonth) monthExpense += tx.amount;
+        }
+    }
+
+    var balance = totalIncome - totalExpense;
+    var balEl = document.getElementById("homeBalance");
+    balEl.textContent = formatMoney(balance);
+    balEl.className = "summary-value " + (balance < 0 ? "expense-text" : "balance-text");
+    document.getElementById("homeMonthIncome").textContent = formatMoney(monthIncome);
+    document.getElementById("homeMonthExpense").textContent = formatMoney(monthExpense);
+
+    var recentList = transactions.slice().reverse().sort(function (a, b) {
+        return b.date.localeCompare(a.date);
+    }).slice(0, 5);
+
+    recentEl.innerHTML = "";
+    document.getElementById("homeEmptyTx").classList.toggle("hidden", recentList.length > 0);
+
+    recentList.forEach(function (item) {
+        var tr = document.createElement("tr");
+        var tdDate = document.createElement("td");
+        tdDate.textContent = formatDate(item.date);
+        var tdCat = document.createElement("td");
+        tdCat.textContent = item.category;
+        var tdDesc = document.createElement("td");
+        tdDesc.textContent = item.description || "Không có";
+        var tdAmount = document.createElement("td");
+        tdAmount.className = "text-right " + (item.type === "income" ? "income-text" : "expense-text");
+        tdAmount.textContent = (item.type === "income" ? "+ " : "- ") + formatMoney(item.amount);
+        tr.append(tdDate, tdCat, tdDesc, tdAmount);
+        recentEl.appendChild(tr);
+    });
+
+    renderHomeGoals();
+}
+
+function initHomePage() {
+    var recentEl = document.getElementById("recentTransactionList");
+    if (!recentEl) return;
+
+    var quickForm = document.getElementById("quickTxForm");
+    if (quickForm) {
+        quickForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var date = document.getElementById("quickTxDate").value;
+            var category = document.getElementById("quickTxCategory").value.trim();
+            var amount = Number(document.getElementById("quickTxAmount").value);
+
+            if (!isValidDate(date)) return alert("Vui lòng chọn ngày hợp lệ.");
+            if (!category) return alert("Vui lòng nhập danh mục.");
+            if (!Number.isFinite(amount) || amount <= 0) return alert("Số tiền phải lớn hơn 0.");
+
+            var list = getValidTransactions();
+            list.push({
+                id: Date.now() + Math.random(),
+                date: date,
+                type: document.getElementById("quickTxType").value,
+                category: category,
+                description: document.getElementById("quickTxDescription").value.trim(),
+                amount: amount
+            });
+
+            if (!saveJson(TX_KEY, list)) return alert("Không thể lưu giao dịch.");
+            closeQuickTxModal();
+            renderHomeDashboard();
+        });
+    }
+
+    renderHomeDashboard();
 }
 
 // Trang Lịch sử giao dịch (LSGD.html)
@@ -590,6 +807,9 @@ function initHistoryPage() {
         else closePopup();
     };
 
+    var lastValidStart = "";
+    var lastValidEnd = "";
+
     document.getElementById("searchInput").addEventListener("input", renderTransactions);
     document.getElementById("typeFilter").addEventListener("change", renderTransactions);
     document.getElementById("categoryFilter").addEventListener("change", renderTransactions);
@@ -599,8 +819,12 @@ function initHistoryPage() {
             var e = document.getElementById("endDate").value;
             if (s && e && s > e) {
                 alert("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
+                if (id === "startDate") document.getElementById("startDate").value = lastValidStart;
+                else document.getElementById("endDate").value = lastValidEnd;
                 return;
             }
+            lastValidStart = s;
+            lastValidEnd = e;
             renderTransactions();
         });
     });
@@ -609,6 +833,8 @@ function initHistoryPage() {
         document.getElementById("searchInput").value = "";
         document.getElementById("startDate").value = "";
         document.getElementById("endDate").value = "";
+        lastValidStart = "";
+        lastValidEnd = "";
         document.getElementById("typeFilter").value = "all";
         document.getElementById("categoryFilter").value = "all";
         renderTransactions();
@@ -981,6 +1207,24 @@ function initSettingsPage() {
     });
     renderAvatar();
 
+    function saveProfileToUser(settingsData) {
+        var user = readJson(CURRENT_USER_KEY, null);
+        if (!user || !user.username) return;
+        var users = readJson(USERS_KEY, []);
+        if (!Array.isArray(users)) return;
+        for (var i = 0; i < users.length; i++) {
+            if (users[i].username === user.username) {
+                users[i].fullName = settingsData.fullName || "";
+                users[i].email = settingsData.email || users[i].email || "";
+                users[i].phone = settingsData.phone || users[i].phone || "";
+                users[i].profileNote = settingsData.profileNote || "";
+                users[i].avatarDataUrl = settingsData.avatarDataUrl || "";
+                break;
+            }
+        }
+        saveJson(USERS_KEY, users);
+    }
+
     form.addEventListener("submit", function (e) {
         e.preventDefault();
         var checked = document.querySelector('input[name="theme"]:checked');
@@ -993,6 +1237,7 @@ function initSettingsPage() {
         next.avatarDataUrl = currentAvatar;
 
         if (!saveJson(SETTINGS_KEY, next)) return alert("Không thể lưu cài đặt.");
+        saveProfileToUser(next);
         if (next.fullName) localStorage.setItem(NAME_KEY, next.fullName);
         else localStorage.removeItem(NAME_KEY);
         localStorage.setItem(THEME_KEY, next.theme);
@@ -1028,6 +1273,7 @@ function initSettingsPage() {
             var data = readJson(SETTINGS_KEY, {});
             data.avatarDataUrl = currentAvatar;
             if (!saveJson(SETTINGS_KEY, data)) return showToast("Không thể lưu ảnh vào localStorage.");
+            saveProfileToUser(data);
             renderAvatar();
             updateHeaderUser();
             showToast("Đã cập nhật ảnh đại diện.");
@@ -1041,6 +1287,7 @@ function initSettingsPage() {
         var data = readJson(SETTINGS_KEY, {});
         data.avatarDataUrl = "";
         saveJson(SETTINGS_KEY, data);
+        saveProfileToUser(data);
         renderAvatar();
         updateHeaderUser();
         showToast("Đã xóa ảnh đại diện.");
@@ -1059,12 +1306,253 @@ function initSettingsPage() {
         localStorage.setItem(GOALS_KEY, "[]");
         showToast("Đã xóa dữ liệu giao dịch và mục tiêu tiết kiệm.");
     };
+
+    var currentUser = readJson(CURRENT_USER_KEY, null);
+    var statusEl = document.getElementById("authAccountStatus");
+    if (statusEl) {
+        statusEl.textContent = currentUser && currentUser.username
+            ? "Đang đăng nhập: " + currentUser.username
+            : "Chưa đăng nhập";
+    }
+
+    var logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+        logoutBtn.onclick = function () {
+            var user = readJson(CURRENT_USER_KEY, null);
+            var msg = user
+                ? "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản \"" + user.username + "\"?"
+                : "Bạn chưa đăng nhập. Chuyển đến trang đăng nhập?";
+            if (!confirm(msg)) return;
+            var currentSettings = readJson(SETTINGS_KEY, {});
+            saveProfileToUser(currentSettings);
+            localStorage.removeItem(CURRENT_USER_KEY);
+            localStorage.removeItem(NAME_KEY);
+            saveJson(SETTINGS_KEY, { theme: currentSettings.theme || localStorage.getItem(THEME_KEY) || "light" });
+            updateHeaderUser();
+            if (statusEl) statusEl.textContent = "Chưa đăng nhập";
+            window.location.href = "login.html";
+        };
+    }
+}
+
+// Validate & Đăng ký / Đăng nhập (tham khảo từ dự án movie)
+function isNumber(event) {
+    var key = event.which || event.keyCode;
+    if (key < 48 || key > 57) return false;
+    return true;
+}
+
+function isRequired(option) {
+    var target = option.parentElement.querySelector(".error-mess");
+    if (!target) return;
+    if (option.value.trim().length === 0) {
+        option.classList.add("invalid");
+        target.innerText = "*Vui lòng nhập trường này!";
+    }
+}
+
+function clearError(option) {
+    var target = option.parentElement.querySelector(".error-mess");
+    if (!target) return;
+    option.classList.remove("invalid");
+    target.innerText = "";
+}
+
+function showError(input, mess) {
+    var target = input.parentElement.querySelector(".error-mess");
+    if (!target) return;
+    input.classList.add("invalid");
+    target.innerText = mess;
+}
+
+function formValidate() {
+    var usernameInput = document.getElementById("user-name");
+    var emailInput = document.getElementById("email");
+    var phoneInput = document.getElementById("phone-number");
+    var birthdayInput = document.getElementById("birth-day");
+    var passwordInput = document.getElementById("password");
+    var confirmInput = document.getElementById("confirm-password");
+    if (!confirmInput) return;
+
+    var isValid = true;
+    var username = usernameInput.value.trim();
+    var email = emailInput.value.trim();
+    var phone = phoneInput.value.trim();
+    var password = passwordInput.value;
+
+    if (username.length < 3 || username.length > 20) {
+        showError(usernameInput, "*Tên tài khoản phải từ 3-20 ký tự.");
+        isValid = false;
+    } else {
+        clearError(usernameInput);
+    }
+
+    var emailRegex = /^[\w.-]+@([\w-]+\.)+[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(email)) {
+        showError(emailInput, "*Email không hợp lệ.");
+        isValid = false;
+    } else {
+        clearError(emailInput);
+    }
+
+    var phoneRegex = /^0[35789][0-9]{8}$/;
+    if (!phoneRegex.test(phone)) {
+        showError(phoneInput, "*Số điện thoại không hợp lệ.");
+        isValid = false;
+    } else {
+        clearError(phoneInput);
+    }
+
+    if (!isValidDate(birthdayInput.value) || birthdayInput.value >= toDateString(new Date())) {
+        showError(birthdayInput, "*Ngày sinh không hợp lệ.");
+        isValid = false;
+    } else {
+        clearError(birthdayInput);
+    }
+
+    var passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
+    if (!passwordRegex.test(password)) {
+        showError(passwordInput, "*Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường và số.");
+        isValid = false;
+    } else {
+        clearError(passwordInput);
+    }
+
+    if (confirmInput.value !== password || !confirmInput.value) {
+        showError(confirmInput, "*Mật khẩu xác nhận không khớp.");
+        isValid = false;
+    } else {
+        clearError(confirmInput);
+    }
+
+    if (!isValid) return;
+
+    var users = readJson(USERS_KEY, []);
+    if (!Array.isArray(users)) users = [];
+
+    for (var i = 0; i < users.length; i++) {
+        if (String(users[i].username || "").toLowerCase() === username.toLowerCase()) {
+            showError(usernameInput, "*Tên tài khoản này đã tồn tại.");
+            return;
+        }
+        if (String(users[i].email || "").toLowerCase() === email.toLowerCase()) {
+            showError(emailInput, "*Email này đã được đăng ký.");
+            return;
+        }
+    }
+
+    users.push({
+        username: username,
+        email: email,
+        phone: phone,
+        birthday: birthdayInput.value,
+        password: password
+    });
+
+    if (!saveJson(USERS_KEY, users)) {
+        alert("Không thể lưu tài khoản vào bộ nhớ trình duyệt.");
+        return;
+    }
+
+    alert("Đăng ký tài khoản thành công! Vui lòng đăng nhập.");
+    window.location.href = "login.html";
+}
+
+function initRegisterPage() {
+    if (!document.getElementById("confirm-password")) return;
+    var inputs = document.querySelectorAll(".need-validate");
+    inputs.forEach(function (input) {
+        input.addEventListener("blur", function () { isRequired(this); });
+        input.addEventListener("focus", function () { clearError(this); });
+    });
+}
+
+function initLoginPage() {
+    var loginForm = document.getElementById("loginForm");
+    if (!loginForm) return;
+
+    var usernameInput = document.getElementById("login-username");
+    var passwordInput = document.getElementById("login-password");
+    var rememberCheckbox = document.getElementById("remember");
+    var errorBox = document.getElementById("loginError");
+
+    var remembered = localStorage.getItem(REMEMBER_USER_KEY);
+    if (remembered) {
+        usernameInput.value = remembered;
+        rememberCheckbox.checked = true;
+    }
+
+    [usernameInput, passwordInput].forEach(function (input) {
+        input.addEventListener("blur", function () { isRequired(this); });
+        input.addEventListener("focus", function () { clearError(this); });
+    });
+
+    loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errorBox.classList.add("hidden");
+
+        var username = usernameInput.value.trim();
+        var password = passwordInput.value;
+        var ok = true;
+
+        if (!username) {
+            showError(usernameInput, "*Vui lòng nhập tên đăng nhập.");
+            ok = false;
+        }
+        if (!password) {
+            showError(passwordInput, "*Vui lòng nhập mật khẩu.");
+            ok = false;
+        }
+        if (!ok) return;
+
+        var users = readJson(USERS_KEY, []);
+        var matched = null;
+        if (Array.isArray(users)) {
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].username === username && users[i].password === password) {
+                    matched = users[i];
+                    break;
+                }
+            }
+        }
+
+        if (!matched) {
+            errorBox.textContent = "Tên đăng nhập hoặc mật khẩu không đúng.";
+            errorBox.classList.remove("hidden");
+            return;
+        }
+
+        if (rememberCheckbox.checked) localStorage.setItem(REMEMBER_USER_KEY, matched.username);
+        else localStorage.removeItem(REMEMBER_USER_KEY);
+
+        saveJson(CURRENT_USER_KEY, {
+            username: matched.username,
+            email: matched.email,
+            phone: matched.phone,
+            birthday: matched.birthday
+        });
+
+        var settings = readJson(SETTINGS_KEY, {});
+        settings.fullName = matched.fullName || matched.username;
+        settings.email = matched.email || "";
+        settings.phone = matched.phone || "";
+        settings.profileNote = matched.profileNote || "";
+        settings.avatarDataUrl = matched.avatarDataUrl || "";
+        settings.ownerUsername = matched.username;
+        saveJson(SETTINGS_KEY, settings);
+        localStorage.setItem(NAME_KEY, settings.fullName);
+
+        window.location.href = "index.html";
+    });
 }
 
 document.addEventListener("DOMContentLoaded", function () {
     initCommon();
     initGoalsPage();
+    initHomePage();
     initHistoryPage();
     initReportPage();
     initSettingsPage();
+    initRegisterPage();
+    initLoginPage();
 });
