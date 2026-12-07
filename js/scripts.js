@@ -7,6 +7,28 @@ const NAME_KEY = "qlct_user_name";
 const USERS_KEY = "qlct_users";
 const CURRENT_USER_KEY = "qlct_current_user";
 const REMEMBER_USER_KEY = "qlct_remember_user";
+const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z]{2,}$/;
+const PHONE_REGEX = /^0[35789][0-9]{8}$/;
+const PASSWORD_REGEX = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
+
+function isAuthPage() {
+    var page = window.location.pathname.split(/[\\/]/).pop().toLowerCase();
+    return page === "login.html" || page === "register.html";
+}
+
+function checkAuthRedirect() {
+    var currentUser = readJson(CURRENT_USER_KEY, null);
+    var loggedIn = !!(currentUser && currentUser.username);
+    if (!loggedIn && !isAuthPage()) {
+        window.location.replace("login.html");
+        return true;
+    }
+    if (loggedIn && isAuthPage()) {
+        window.location.replace("index.html");
+        return true;
+    }
+    return false;
+}
 
 // Hàm dùng chung cho tất cả các trang
 function toggleMenu() {
@@ -1164,9 +1186,11 @@ function initSettingsPage() {
     var form = document.getElementById("settingsForm");
     if (!form) return;
 
+    var accountUsernameInput = document.getElementById("accountUsername");
     var fullNameInput = document.getElementById("fullName");
     var emailInput = document.getElementById("email");
     var phoneInput = document.getElementById("phone");
+    var birthDayInput = document.getElementById("birthDay");
     var bioInput = document.getElementById("profileNote");
     var avatarPreview = document.getElementById("avatarPreview");
     var avatarUpload = document.getElementById("avatarUpload");
@@ -1195,11 +1219,14 @@ function initSettingsPage() {
         }
     }
 
+    var currentUser = readJson(CURRENT_USER_KEY, null);
     var saved = readJson(SETTINGS_KEY, {}, "settingsError");
     var theme = saved.theme || localStorage.getItem(THEME_KEY) || "light";
+    if (accountUsernameInput) accountUsernameInput.value = currentUser && currentUser.username ? currentUser.username : "";
     fullNameInput.value = saved.fullName !== undefined ? saved.fullName : (localStorage.getItem(NAME_KEY) || "");
-    emailInput.value = saved.email || "";
-    phoneInput.value = saved.phone || "";
+    emailInput.value = saved.email || (currentUser && currentUser.email) || "";
+    phoneInput.value = saved.phone || (currentUser && currentUser.phone) || "";
+    if (birthDayInput) birthDayInput.value = saved.birthDay || (currentUser && currentUser.birthday) || "";
     bioInput.value = saved.profileNote || "";
     currentAvatar = saved.avatarDataUrl || "";
     document.querySelectorAll('input[name="theme"]').forEach(function (r) {
@@ -1217,8 +1244,13 @@ function initSettingsPage() {
                 users[i].fullName = settingsData.fullName || "";
                 users[i].email = settingsData.email || users[i].email || "";
                 users[i].phone = settingsData.phone || users[i].phone || "";
+                if (settingsData.birthDay !== undefined) users[i].birthday = settingsData.birthDay;
                 users[i].profileNote = settingsData.profileNote || "";
                 users[i].avatarDataUrl = settingsData.avatarDataUrl || "";
+                user.email = users[i].email;
+                user.phone = users[i].phone;
+                user.birthday = users[i].birthday;
+                saveJson(CURRENT_USER_KEY, user);
                 break;
             }
         }
@@ -1228,10 +1260,21 @@ function initSettingsPage() {
     form.addEventListener("submit", function (e) {
         e.preventDefault();
         var checked = document.querySelector('input[name="theme"]:checked');
+        var email = emailInput.value.trim();
+        var phone = phoneInput.value.trim();
+        var birthDay = birthDayInput ? birthDayInput.value : "";
+
+        if (email && !EMAIL_REGEX.test(email)) return showToast("Email không hợp lệ.");
+        if (phone && !PHONE_REGEX.test(phone)) return showToast("Số điện thoại phải gồm 10 số hợp lệ (bắt đầu bằng 03, 05, 07, 08, 09).");
+        if (birthDay && (!isValidDate(birthDay) || birthDay >= toDateString(new Date()))) {
+            return showToast("Ngày sinh không hợp lệ.");
+        }
+
         var next = readJson(SETTINGS_KEY, {});
         next.fullName = fullNameInput.value.trim();
-        next.email = emailInput.value.trim();
-        next.phone = phoneInput.value.trim();
+        next.email = email;
+        next.phone = phone;
+        next.birthDay = birthDay;
         next.profileNote = bioInput.value.trim();
         next.theme = checked ? checked.value : "light";
         next.avatarDataUrl = currentAvatar;
@@ -1307,7 +1350,52 @@ function initSettingsPage() {
         showToast("Đã xóa dữ liệu giao dịch và mục tiêu tiết kiệm.");
     };
 
-    var currentUser = readJson(CURRENT_USER_KEY, null);
+    var passwordForm = document.getElementById("passwordForm");
+    if (passwordForm) {
+        passwordForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var user = readJson(CURRENT_USER_KEY, null);
+            if (!user || !user.username) {
+                return showToast("Vui lòng đăng nhập để đổi mật khẩu.");
+            }
+
+            var currentPw = document.getElementById("currentPassword").value;
+            var newPw = document.getElementById("newPassword").value;
+            var confirmPw = document.getElementById("confirmNewPassword").value;
+
+            var users = readJson(USERS_KEY, []);
+            var idx = -1;
+            if (Array.isArray(users)) {
+                for (var i = 0; i < users.length; i++) {
+                    if (users[i].username === user.username) {
+                        idx = i;
+                        break;
+                    }
+                }
+            }
+
+            if (idx === -1 || users[idx].password !== currentPw) {
+                return showToast("Mật khẩu hiện tại không đúng.");
+            }
+            if (!PASSWORD_REGEX.test(newPw)) {
+                return showToast("Mật khẩu mới phải từ 8 ký tự, gồm chữ hoa, chữ thường và số.");
+            }
+            if (newPw === currentPw) {
+                return showToast("Mật khẩu mới phải khác mật khẩu hiện tại.");
+            }
+            if (newPw !== confirmPw) {
+                return showToast("Mật khẩu xác nhận không khớp.");
+            }
+
+            users[idx].password = newPw;
+            if (!saveJson(USERS_KEY, users)) {
+                return showToast("Không thể cập nhật mật khẩu.");
+            }
+            passwordForm.reset();
+            showToast("Đã cập nhật mật khẩu thành công.");
+        });
+    }
+
     var statusEl = document.getElementById("authAccountStatus");
     if (statusEl) {
         statusEl.textContent = currentUser && currentUser.username
@@ -1387,16 +1475,14 @@ function formValidate() {
         clearError(usernameInput);
     }
 
-    var emailRegex = /^[\w.-]+@([\w-]+\.)+[a-zA-Z]{2,}$/;
-    if (!emailRegex.test(email)) {
+    if (!EMAIL_REGEX.test(email)) {
         showError(emailInput, "*Email không hợp lệ.");
         isValid = false;
     } else {
         clearError(emailInput);
     }
 
-    var phoneRegex = /^0[35789][0-9]{8}$/;
-    if (!phoneRegex.test(phone)) {
+    if (!PHONE_REGEX.test(phone)) {
         showError(phoneInput, "*Số điện thoại không hợp lệ.");
         isValid = false;
     } else {
@@ -1410,8 +1496,7 @@ function formValidate() {
         clearError(birthdayInput);
     }
 
-    var passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
-    if (!passwordRegex.test(password)) {
+    if (!PASSWORD_REGEX.test(password)) {
         showError(passwordInput, "*Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường và số.");
         isValid = false;
     } else {
@@ -1536,6 +1621,7 @@ function initLoginPage() {
         settings.fullName = matched.fullName || matched.username;
         settings.email = matched.email || "";
         settings.phone = matched.phone || "";
+        settings.birthDay = matched.birthday || "";
         settings.profileNote = matched.profileNote || "";
         settings.avatarDataUrl = matched.avatarDataUrl || "";
         settings.ownerUsername = matched.username;
@@ -1546,13 +1632,15 @@ function initLoginPage() {
     });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    initCommon();
-    initGoalsPage();
-    initHomePage();
-    initHistoryPage();
-    initReportPage();
-    initSettingsPage();
-    initRegisterPage();
-    initLoginPage();
-});
+if (!checkAuthRedirect()) {
+    document.addEventListener("DOMContentLoaded", function () {
+        initCommon();
+        initGoalsPage();
+        initHomePage();
+        initHistoryPage();
+        initReportPage();
+        initSettingsPage();
+        initRegisterPage();
+        initLoginPage();
+    });
+}

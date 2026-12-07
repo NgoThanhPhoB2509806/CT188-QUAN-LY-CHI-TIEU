@@ -884,6 +884,22 @@ td {
     gap: 12px;
 }
 
+.field-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.inline-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+input[readonly] {
+    background-color: #f1f5f9;
+    color: #555555;
+    cursor: not-allowed;
+}
+
 .inline-row {
     display: flex;
     justify-content: space-between;
@@ -1182,6 +1198,11 @@ body.dark input::placeholder {
     color: #94a3b8;
 }
 
+body.dark input[readonly] {
+    background-color: #0f172a;
+    color: #94a3b8;
+}
+
 body.dark .input-box.invalid {
     background-color: #450a0a;
     border-color: #f87171;
@@ -1235,7 +1256,8 @@ body.dark .error-mess {
     }
 
     .home-grid,
-    .charts-grid {
+    .charts-grid,
+    .field-grid-3 {
         grid-template-columns: 1fr;
     }
 }

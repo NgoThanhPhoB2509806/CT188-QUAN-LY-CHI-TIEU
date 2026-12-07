@@ -24,8 +24,6 @@
                     <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
                     <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
                     <li><a href="BCTK.html">Báo cáo thống kê</a></li>
-                    <li><a href="login.html">Đăng nhập</a></li>
-                    <li><a href="register.html">Đăng ký</a></li>
                     <li><a href="settings.html" class="active">Cài đặt</a></li>
                 </ul>
             </nav>
@@ -51,96 +49,135 @@
 
             <div id="settingsError" class="alert-box error hidden"></div>
 
-            <form id="settingsForm" class="settings-stack">
-                <section class="panel" id="profile">
-                    <div class="panel-header">
-                        <div>
-                            <h2>Hồ sơ cá nhân</h2>
-                            <p class="panel-sub">Thông tin cá nhân được lưu trên trình duyệt của bạn.</p>
-                        </div>
-                    </div>
-
-                    <div class="profile-layout">
-                        <div class="avatar-area">
-                            <div class="avatar-preview" id="avatarPreview">TK</div>
-                            <label class="btn btn-sm" for="avatarUpload">Đổi ảnh</label>
-                            <input class="hidden" id="avatarUpload" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
-                            <button type="button" class="btn-link" id="removeAvatarBtn">Xóa ảnh</button>
-                            <span class="panel-sub">JPG, PNG tối đa 2 MB</span>
-                        </div>
-
-                        <div class="field-grid">
-                            <div class="form-group">
-                                <label for="fullName">Họ và tên</label>
-                                <input id="fullName" name="fullName" type="text" placeholder="Ví dụ: Nguyễn Văn An">
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email</label>
-                                <input id="email" name="email" type="email" placeholder="Ví dụ: an.nguyen@email.com">
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">Số điện thoại</label>
-                                <input id="phone" name="phone" type="tel" placeholder="Ví dụ: 0901234567">
-                            </div>
-                            <div class="form-group">
-                                <label for="profileNote">Giới thiệu</label>
-                                <input id="profileNote" name="profileNote" type="text" placeholder="Ghi chú ngắn về bạn">
+            <div class="settings-stack">
+                <form id="settingsForm" class="settings-stack">
+                    <section class="panel" id="profile">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Hồ sơ cá nhân</h2>
+                                <p class="panel-sub">Thông tin cá nhân được lưu trên trình duyệt của bạn.</p>
                             </div>
                         </div>
-                    </div>
-                </section>
 
-                <section class="panel" id="appearance">
-                    <div class="panel-header">
-                        <div>
-                            <h2>Giao diện</h2>
-                            <p class="panel-sub">Thay đổi màu nền sáng hoặc tối cho toàn bộ các trang.</p>
-                        </div>
-                    </div>
+                        <div class="profile-layout">
+                            <div class="avatar-area">
+                                <div class="avatar-preview" id="avatarPreview">TK</div>
+                                <label class="btn btn-sm" for="avatarUpload">Đổi ảnh</label>
+                                <input class="hidden" id="avatarUpload" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                                <button type="button" class="btn-link" id="removeAvatarBtn">Xóa ảnh</button>
+                                <span class="panel-sub">JPG, PNG tối đa 2 MB</span>
+                            </div>
 
-                    <div class="form-group">
-                        <label>Chế độ hiển thị</label>
-                        <div class="choice-grid">
-                            <label class="choice-card">
-                                <input type="radio" name="theme" value="light" checked>
-                                <div>
-                                    <div class="row-title">Chế độ sáng</div>
-                                    <div class="row-desc">Nền sáng, dễ đọc ban ngày</div>
+                            <div class="field-grid">
+                                <div class="form-group">
+                                    <label for="accountUsername">Tên tài khoản</label>
+                                    <input id="accountUsername" type="text" readonly placeholder="Chưa đăng nhập">
                                 </div>
-                            </label>
-                            <label class="choice-card">
-                                <input type="radio" name="theme" value="dark">
-                                <div>
-                                    <div class="row-title">Chế độ tối</div>
-                                    <div class="row-desc">Nền tối, dịu mắt ban đêm</div>
+                                <div class="form-group">
+                                    <label for="fullName">Họ và tên</label>
+                                    <input id="fullName" name="fullName" type="text" placeholder="Ví dụ: Nguyễn Văn An">
                                 </div>
-                            </label>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input id="email" name="email" type="email" placeholder="Ví dụ: an.nguyen@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Số điện thoại</label>
+                                    <input id="phone" name="phone" type="tel" placeholder="Ví dụ: 0901234567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="birthDay">Ngày sinh</label>
+                                    <input id="birthDay" name="birthDay" type="date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileNote">Giới thiệu</label>
+                                    <input id="profileNote" name="profileNote" type="text" placeholder="Ghi chú ngắn về bạn">
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
 
-                <section class="panel" id="data">
+                    <section class="panel" id="appearance">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Giao diện</h2>
+                                <p class="panel-sub">Thay đổi màu nền sáng hoặc tối cho toàn bộ các trang.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chế độ hiển thị</label>
+                            <div class="choice-grid">
+                                <label class="choice-card">
+                                    <input type="radio" name="theme" value="light" checked>
+                                    <div>
+                                        <div class="row-title">Chế độ sáng</div>
+                                        <div class="row-desc">Nền sáng, dễ đọc ban ngày</div>
+                                    </div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="radio" name="theme" value="dark">
+                                    <div>
+                                        <div class="row-title">Chế độ tối</div>
+                                        <div class="row-desc">Nền tối, dịu mắt ban đêm</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel" id="data">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Quản lý dữ liệu</h2>
+                                <p class="panel-sub">Xuất hoặc xóa dữ liệu thu chi và mục tiêu lưu trên trình duyệt.</p>
+                            </div>
+                        </div>
+
+                        <div class="inline-row">
+                            <div>
+                                <div class="row-title">Xuất dữ liệu giao dịch</div>
+                                <div class="row-desc">Tải toàn bộ giao dịch hiện có dưới dạng tệp CSV.</div>
+                            </div>
+                            <button class="btn" id="exportCsvBtn" type="button">Xuất CSV</button>
+                        </div>
+                        <div class="inline-row">
+                            <div>
+                                <div class="row-title">Xóa toàn bộ dữ liệu</div>
+                                <div class="row-desc">Xóa vĩnh viễn lịch sử giao dịch và mục tiêu tiết kiệm trên máy này.</div>
+                            </div>
+                            <button class="btn btn-danger" id="clearDataBtn" type="button">Xóa dữ liệu</button>
+                        </div>
+                    </section>
+                </form>
+
+                <section class="panel" id="security">
                     <div class="panel-header">
                         <div>
-                            <h2>Quản lý dữ liệu</h2>
-                            <p class="panel-sub">Xuất hoặc xóa dữ liệu thu chi và mục tiêu lưu trên trình duyệt.</p>
+                            <h2>Đổi mật khẩu</h2>
+                            <p class="panel-sub">Cập nhật mật khẩu mới cho tài khoản đang đăng nhập.</p>
                         </div>
                     </div>
 
-                    <div class="inline-row">
-                        <div>
-                            <div class="row-title">Xuất dữ liệu giao dịch</div>
-                            <div class="row-desc">Tải toàn bộ giao dịch hiện có dưới dạng tệp CSV.</div>
+                    <form id="passwordForm">
+                        <div class="field-grid field-grid-3">
+                            <div class="form-group">
+                                <label for="currentPassword">Mật khẩu hiện tại</label>
+                                <input id="currentPassword" type="password" placeholder="Nhập mật khẩu hiện tại" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">Mật khẩu mới</label>
+                                <input id="newPassword" type="password" placeholder="Từ 8 ký tự (hoa, thường, số)" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Nhập lại mật khẩu mới</label>
+                                <input id="confirmNewPassword" type="password" placeholder="Nhập lại mật khẩu mới" required>
+                            </div>
                         </div>
-                        <button class="btn" id="exportCsvBtn" type="button">Xuất CSV</button>
-                    </div>
-                    <div class="inline-row">
-                        <div>
-                            <div class="row-title">Xóa toàn bộ dữ liệu</div>
-                            <div class="row-desc">Xóa vĩnh viễn lịch sử giao dịch và mục tiêu tiết kiệm trên máy này.</div>
+                        <div class="inline-actions">
+                            <button class="btn btn-primary" type="submit">Cập nhật mật khẩu</button>
                         </div>
-                        <button class="btn btn-danger" id="clearDataBtn" type="button">Xóa dữ liệu</button>
-                    </div>
+                    </form>
                 </section>
 
                 <section class="panel" id="account">
@@ -159,7 +196,7 @@
                         <button class="btn btn-danger" id="logoutBtn" type="button">Đăng xuất</button>
                     </div>
                 </section>
-            </form>
+            </div>
         </div>
     </main>
 
@@ -182,11 +219,10 @@
                 </ul>
             </div>
             <div>
-                <h3>Tài khoản</h3>
+                <h3>Thông tin</h3>
                 <ul>
-                    <li><a href="login.html">Đăng nhập</a></li>
-                    <li><a href="register.html">Đăng ký</a></li>
                     <li>Đồ án môn CT188 - Nhập môn Lập trình Web</li>
+                    <li>Dữ liệu lưu trực tiếp trên trình duyệt</li>
                 </ul>
             </div>
         </div>
