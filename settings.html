@@ -4,214 +4,172 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cài đặt | Quản lý chi tiêu</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app-layout">
-        <aside class="sidebar">
-            <a class="brand" href="index.html">
-                <img class="brand-logo" src="images/logo.png" alt="" width="34" height="34">
-                <span>Quản lý chi tiêu</span>
-            </a>
-            <nav class="nav-list">
-                <a class="nav-link" href="index.html" data-i18n="navGoals">Mục tiêu tiết kiệm</a>
-                <a class="nav-link" href="LSGD.html" data-i18n="navHistory">Lịch sử giao dịch</a>
-                <a class="nav-link" href="BCTK.html" data-i18n="navReports">Báo cáo thống kê</a>
-                <a class="nav-link active" href="settings.html" data-i18n="navSettings">Cài đặt</a>
-            </nav>
-            <div class="sidebar-user">
-                <span class="user-avatar" id="sidebarUserAvatar">TK</span>
-                <span id="sidebarUserName">Tài khoản</span>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img class="logo-icon" src="images/logo.png" alt="Logo Quản lý chi tiêu" width="44" height="44">
+                    <span>Quản lý chi tiêu</span>
+                </a>
+                <button type="button" class="menu-icon" onclick="toggleMenu()" aria-label="Mở menu">&#9776;</button>
             </div>
-        </aside>
 
-        <main class="main-content">
-            <div class="page-container">
-                <header class="page-header">
-                    <div>
-                        <h1 data-i18n="pageTitle">Cài đặt</h1>
-                        <p class="page-subtitle" data-i18n="pageSubtitle">Quản lý thông tin cá nhân và tùy chỉnh ứng dụng.</p>
-                    </div>
-                    <div class="header-actions">
-                        <button class="btn btn-primary" type="submit" form="settingsForm" data-i18n="saveBtn">Lưu thay đổi</button>
-                    </div>
-                </header>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="settings.html" class="active">Cài đặt</a></li>
+                </ul>
+            </nav>
 
-                <div id="settingsError" class="alert-box error hidden"></div>
+            <a href="settings.html" class="header-user" title="Hồ sơ cá nhân">
+                <span class="user-avatar" id="headerUserAvatar">TK</span>
+                <span id="headerUserName">Tài khoản</span>
+            </a>
+        </div>
+    </header>
 
-                <form id="settingsForm" class="settings-stack">
-                    <section class="panel" id="profile">
-                        <div class="panel-header">
-                            <div>
-                                <h2 data-i18n="profileTitle">Hồ sơ cá nhân</h2>
-                                <p class="panel-sub" data-i18n="profileSub">Thông tin cá nhân được lưu trên trình duyệt của bạn.</p>
-                            </div>
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Cài đặt</h1>
+                    <p class="page-subtitle">Quản lý thông tin cá nhân và tùy chỉnh ứng dụng.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" type="submit" form="settingsForm">Lưu thay đổi</button>
+                </div>
+            </div>
+
+            <div id="settingsError" class="alert-box error hidden"></div>
+
+            <form id="settingsForm" class="settings-stack">
+                <section class="panel" id="profile">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Hồ sơ cá nhân</h2>
+                            <p class="panel-sub">Thông tin cá nhân được lưu trên trình duyệt của bạn.</p>
                         </div>
+                    </div>
 
-                        <div class="profile-layout">
-                            <div class="avatar-area">
-                                <div class="avatar-preview" id="avatarPreview">TK</div>
-                                <label class="btn btn-sm" for="avatarUpload" data-i18n="changeAvatar">Đổi ảnh</label>
-                                <input class="sr-only" id="avatarUpload" type="file" accept="image/*">
-                                <button type="button" class="btn-link" id="removeAvatarBtn" data-i18n="removeAvatar">Xóa ảnh</button>
-                                <span class="panel-sub" data-i18n="avatarNote">JPG, PNG tối đa 2 MB</span>
-                            </div>
-
-                            <div class="field-grid">
-                                <div class="form-group">
-                                    <label for="fullName" data-i18n="fullNameLabel">Họ và tên</label>
-                                    <input id="fullName" name="fullName" type="text" placeholder="Ví dụ: Nguyễn Văn An" data-i18n-placeholder="fullNamePlaceholder">
-                                </div>
-                                <div class="form-group">
-                                    <label for="email" data-i18n="emailLabel">Email</label>
-                                    <input id="email" name="email" type="email" placeholder="Ví dụ: an.nguyen@email.com" data-i18n-placeholder="emailPlaceholder">
-                                </div>
-                                <div class="form-group">
-                                    <label for="phone" data-i18n="phoneLabel">Số điện thoại</label>
-                                    <input id="phone" name="phone" type="tel" placeholder="Ví dụ: 0901234567" data-i18n-placeholder="phonePlaceholder">
-                                </div>
-                                <div class="form-group">
-                                    <label for="profileNote" data-i18n="bioLabel">Giới thiệu</label>
-                                    <input id="profileNote" name="profileNote" type="text" placeholder="Ghi chú ngắn về bạn" data-i18n-placeholder="bioPlaceholder">
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="panel" id="finance">
-                        <div class="panel-header">
-                            <div>
-                                <h2 data-i18n="financeTitle">Thiết lập tài chính</h2>
-                                <p class="panel-sub" data-i18n="financeSub">Cài đặt đơn vị tiền tệ, số dư ban đầu và ngân sách mặc định.</p>
-                            </div>
+                    <div class="profile-layout">
+                        <div class="avatar-area">
+                            <div class="avatar-preview" id="avatarPreview">TK</div>
+                            <label class="btn btn-sm" for="avatarUpload">Đổi ảnh</label>
+                            <input class="hidden" id="avatarUpload" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                            <button type="button" class="btn-link" id="removeAvatarBtn">Xóa ảnh</button>
+                            <span class="panel-sub">JPG, PNG tối đa 2 MB</span>
                         </div>
 
                         <div class="field-grid">
                             <div class="form-group">
-                                <label for="currency" data-i18n="currencyLabel">Đơn vị tiền tệ</label>
-                                <select id="currency" name="currency">
-                                    <option value="VND">Việt Nam đồng (VND)</option>
-                                    <option value="USD">Đô la Mỹ (USD)</option>
-                                    <option value="EUR">Euro (EUR)</option>
-                                </select>
+                                <label for="fullName">Họ và tên</label>
+                                <input id="fullName" name="fullName" type="text" placeholder="Ví dụ: Nguyễn Văn An">
                             </div>
                             <div class="form-group">
-                                <label for="balance" data-i18n="balanceLabel">Số dư ban đầu</label>
-                                <input id="balance" name="balance" type="text" inputmode="numeric" placeholder="Ví dụ: 5 000 000" data-i18n-placeholder="balancePlaceholder">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" placeholder="Ví dụ: an.nguyen@email.com">
                             </div>
                             <div class="form-group">
-                                <label for="budget" data-i18n="budgetLabel">Ngân sách mặc định mỗi tháng</label>
-                                <input id="budget" name="budget" type="text" inputmode="numeric" placeholder="Ví dụ: 10 000 000" data-i18n-placeholder="budgetPlaceholder">
+                                <label for="phone">Số điện thoại</label>
+                                <input id="phone" name="phone" type="tel" placeholder="Ví dụ: 0901234567">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileNote">Giới thiệu</label>
+                                <input id="profileNote" name="profileNote" type="text" placeholder="Ghi chú ngắn về bạn">
                             </div>
                         </div>
-                    </section>
+                    </div>
+                </section>
 
-                    <section class="panel" id="notifications">
-                        <div class="panel-header">
-                            <div>
-                                <h2 data-i18n="notifyTitle">Thông báo</h2>
-                                <p class="panel-sub" data-i18n="notifySub">Lưu tùy chọn nhắc nhở trên thiết bị này.</p>
-                            </div>
+                <section class="panel" id="appearance">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Giao diện</h2>
+                            <p class="panel-sub">Thay đổi màu nền sáng hoặc tối cho toàn bộ các trang.</p>
                         </div>
+                    </div>
 
-                        <div class="inline-row">
-                            <div>
-                                <div class="row-title" data-i18n="notifyBudgetTitle">Thông báo vượt ngân sách</div>
-                                <div class="row-desc" data-i18n="notifyBudgetDesc">Nhắc khi chi tiêu gần hoặc vượt giới hạn đã đặt.</div>
-                            </div>
-                            <input class="switch-input" type="checkbox" id="notifyBudget" name="notifyBudget" checked>
+                    <div class="form-group">
+                        <label>Chế độ hiển thị</label>
+                        <div class="choice-grid">
+                            <label class="choice-card">
+                                <input type="radio" name="theme" value="light" checked>
+                                <div>
+                                    <div class="row-title">Chế độ sáng</div>
+                                    <div class="row-desc">Nền sáng, dễ đọc ban ngày</div>
+                                </div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="theme" value="dark">
+                                <div>
+                                    <div class="row-title">Chế độ tối</div>
+                                    <div class="row-desc">Nền tối, dịu mắt ban đêm</div>
+                                </div>
+                            </label>
                         </div>
-                        <div class="inline-row">
-                            <div>
-                                <div class="row-title" data-i18n="notifyExpensesTitle">Nhắc ghi chép chi tiêu</div>
-                                <div class="row-desc" data-i18n="notifyExpensesDesc">Nhắc cập nhật các khoản thu chi mỗi ngày.</div>
-                            </div>
-                            <input class="switch-input" type="checkbox" id="notifyExpenses" name="notifyExpenses" checked>
-                        </div>
-                        <div class="inline-row">
-                            <div>
-                                <div class="row-title" data-i18n="notifyBillsTitle">Nhắc thanh toán hóa đơn</div>
-                                <div class="row-desc" data-i18n="notifyBillsDesc">Nhận nhắc nhở trước ngày đến hạn thanh toán.</div>
-                            </div>
-                            <input class="switch-input" type="checkbox" id="notifyBills" name="notifyBills" checked>
-                        </div>
-                        <div class="inline-row">
-                            <div>
-                                <div class="row-title" data-i18n="notifyIncomeTitle">Thông báo thu nhập</div>
-                                <div class="row-desc" data-i18n="notifyIncomeDesc">Cập nhật khi có khoản thu nhập mới được ghi nhận.</div>
-                            </div>
-                            <input class="switch-input" type="checkbox" id="notifyIncome" name="notifyIncome">
-                        </div>
-                    </section>
+                    </div>
+                </section>
 
-                    <section class="panel" id="appearance">
-                        <div class="panel-header">
-                            <div>
-                                <h2 data-i18n="appearanceTitle">Giao diện và ngôn ngữ</h2>
-                                <p class="panel-sub" data-i18n="appearanceSub">Thay đổi màu nền cho toàn bộ các trang.</p>
-                            </div>
+                <section class="panel" id="data">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Quản lý dữ liệu</h2>
+                            <p class="panel-sub">Xuất hoặc xóa dữ liệu thu chi và mục tiêu lưu trên trình duyệt.</p>
                         </div>
+                    </div>
 
-                        <div class="form-group">
-                            <span data-i18n="themeLabel" style="font-size:13px;font-weight:600;">Chế độ hiển thị</span>
-                            <div class="choice-grid">
-                                <label class="choice-card">
-                                    <input type="radio" name="theme" value="light" checked>
-                                    <div>
-                                        <div class="row-title" data-i18n="themeLight">Chế độ sáng</div>
-                                        <div class="row-desc" data-i18n="themeLightDesc">Nền sáng, dễ nhìn ban ngày</div>
-                                    </div>
-                                </label>
-                                <label class="choice-card">
-                                    <input type="radio" name="theme" value="dark">
-                                    <div>
-                                        <div class="row-title" data-i18n="themeDark">Chế độ tối</div>
-                                        <div class="row-desc" data-i18n="themeDarkDesc">Dịu mắt khi thiếu sáng</div>
-                                    </div>
-                                </label>
-                            </div>
+                    <div class="inline-row">
+                        <div>
+                            <div class="row-title">Xuất dữ liệu giao dịch</div>
+                            <div class="row-desc">Tải toàn bộ giao dịch hiện có dưới dạng tệp CSV.</div>
                         </div>
-
-                        <div class="form-group" style="max-width: 280px; margin-bottom: 0;">
-                            <label for="language" data-i18n="languageLabel">Ngôn ngữ trang cài đặt</label>
-                            <select id="language" name="language">
-                                <option value="vi">Tiếng Việt</option>
-                                <option value="en">English</option>
-                            </select>
+                        <button class="btn" id="exportCsvBtn" type="button">Xuất CSV</button>
+                    </div>
+                    <div class="inline-row">
+                        <div>
+                            <div class="row-title">Xóa toàn bộ dữ liệu</div>
+                            <div class="row-desc">Xóa vĩnh viễn lịch sử giao dịch và mục tiêu tiết kiệm trên máy này.</div>
                         </div>
-                    </section>
-
-                    <section class="panel" id="data">
-                        <div class="panel-header">
-                            <div>
-                                <h2 data-i18n="dataTitle">Quản lý dữ liệu</h2>
-                                <p class="panel-sub" data-i18n="dataSub">Xuất hoặc xóa dữ liệu thu chi và mục tiêu lưu trên trình duyệt.</p>
-                            </div>
-                        </div>
-
-                        <div class="inline-row">
-                            <div>
-                                <div class="row-title" data-i18n="exportCsvTitle">Xuất dữ liệu giao dịch</div>
-                                <div class="row-desc" data-i18n="exportCsvDesc">Tải toàn bộ giao dịch hiện có dưới dạng tệp CSV.</div>
-                            </div>
-                            <button class="btn" id="exportCsvBtn" type="button" data-i18n="exportCsvBtn">Xuất CSV</button>
-                        </div>
-                        <div class="inline-row">
-                            <div>
-                                <div class="row-title" data-i18n="clearDataTitle">Xóa toàn bộ dữ liệu</div>
-                                <div class="row-desc" data-i18n="clearDataDesc">Xóa vĩnh viễn lịch sử giao dịch và mục tiêu tiết kiệm trên máy này.</div>
-                            </div>
-                            <button class="btn btn-danger" id="clearDataBtn" type="button" data-i18n="clearDataBtn">Xóa dữ liệu</button>
-                        </div>
-                    </section>
-                </form>
-            </div>
-        </main>
-    </div>
+                        <button class="btn btn-danger" id="clearDataBtn" type="button">Xóa dữ liệu</button>
+                    </div>
+                </section>
+            </form>
+        </div>
+    </main>
 
     <div class="toast" id="toast" role="status"></div>
 
-    <script src="js/common.js"></script>
-    <script src="js/app_settings.js"></script>
+    <footer id="footer">
+        <div class="container footer-nav">
+            <div>
+                <h3>Quản lý chi tiêu</h3>
+                <p>Ứng dụng ghi chép thu chi hằng ngày, theo dõi mục tiêu tiết kiệm và xem báo cáo cá nhân.</p>
+            </div>
+            <div>
+                <h3>Chức năng</h3>
+                <ul>
+                    <li><a href="index.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="settings.html">Cài đặt</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Thông tin</h3>
+                <ul>
+                    <li>Đồ án môn CT188 - Nhập môn Lập trình Web</li>
+                    <li>Dữ liệu lưu trực tiếp trên trình duyệt</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/scripts.js"></script>
 </body>
 </html>

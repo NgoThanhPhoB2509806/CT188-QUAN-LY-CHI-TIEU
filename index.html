@@ -4,67 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mục tiêu tiết kiệm | Quản lý chi tiêu</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app-layout">
-        <aside class="sidebar">
-            <a class="brand" href="index.html">
-                <img class="brand-logo" src="images/logo.png" alt="" width="34" height="34">
-                <span>Quản lý chi tiêu</span>
-            </a>
-            <nav class="nav-list">
-                <a class="nav-link active" href="index.html">Mục tiêu tiết kiệm</a>
-                <a class="nav-link" href="LSGD.html">Lịch sử giao dịch</a>
-                <a class="nav-link" href="BCTK.html">Báo cáo thống kê</a>
-                <a class="nav-link" href="settings.html">Cài đặt</a>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img class="logo-icon" src="images/logo.png" alt="Logo Quản lý chi tiêu" width="44" height="44">
+                    <span>Quản lý chi tiêu</span>
+                </a>
+                <button type="button" class="menu-icon" onclick="toggleMenu()" aria-label="Mở menu">&#9776;</button>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html" class="active">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="settings.html">Cài đặt</a></li>
+                </ul>
             </nav>
-            <div class="sidebar-user">
-                <span class="user-avatar" id="sidebarUserAvatar">TK</span>
-                <span id="sidebarUserName">Tài khoản</span>
-            </div>
-        </aside>
 
-        <main class="main-content">
-            <div class="page-container">
-                <header class="page-header">
-                    <div>
-                        <h1>Mục tiêu tiết kiệm</h1>
-                        <p class="page-subtitle">Theo dõi và cập nhật các khoản tiết kiệm của bạn.</p>
-                    </div>
-                    <div class="header-actions">
-                        <div class="month-badge" id="currentMonth"></div>
-                        <button type="button" class="btn btn-primary" onclick="openModal()">+ Tạo mục tiêu</button>
-                    </div>
-                </header>
+            <a href="settings.html" class="header-user" title="Hồ sơ cá nhân">
+                <span class="user-avatar" id="headerUserAvatar">TK</span>
+                <span id="headerUserName">Tài khoản</span>
+            </a>
+        </div>
+    </header>
 
-                <div id="storageError" class="alert-box error hidden"></div>
-
-                <section class="summary-grid">
-                    <div class="summary-card">
-                        <div class="summary-label">Tổng đã tiết kiệm</div>
-                        <div class="summary-value" id="totalSaved">0 đ</div>
-                    </div>
-                    <div class="summary-card">
-                        <div class="summary-label">Tổng mục tiêu</div>
-                        <div class="summary-value" id="totalTarget">0 đ</div>
-                    </div>
-                    <div class="summary-card">
-                        <div class="summary-label">Tiến độ chung</div>
-                        <div class="summary-value" id="overallPercent">0%</div>
-                        <div class="summary-sub" id="goalCountText">0 mục tiêu</div>
-                    </div>
-                </section>
-
-                <div class="section-intro">
-                    <h2>Khoản tiết kiệm của bạn</h2>
-                    <p>Chia mục tiêu lớn thành những bước nhỏ.</p>
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Mục tiêu tiết kiệm</h1>
+                    <p class="page-subtitle">Theo dõi và cập nhật các khoản tiết kiệm của bạn.</p>
                 </div>
-
-                <div class="goal-list" id="goalContainer"></div>
+                <div class="header-actions">
+                    <div class="month-badge" id="currentMonth"></div>
+                    <button type="button" class="btn btn-primary" onclick="openModal()">+ Tạo mục tiêu</button>
+                </div>
             </div>
-        </main>
-    </div>
+
+            <div id="storageError" class="alert-box error hidden"></div>
+
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-label">Tổng đã tiết kiệm</div>
+                    <div class="summary-value" id="totalSaved">0 đ</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Tổng mục tiêu</div>
+                    <div class="summary-value" id="totalTarget">0 đ</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Tiến độ chung</div>
+                    <div class="summary-value" id="overallPercent">0%</div>
+                    <div class="summary-sub" id="goalCountText">0 mục tiêu</div>
+                </div>
+            </section>
+
+            <div class="section-intro">
+                <h2>Khoản tiết kiệm của bạn</h2>
+                <p>Danh sách các khoản tiết kiệm bạn đang theo dõi.</p>
+            </div>
+
+            <div class="goal-list" id="goalContainer"></div>
+        </div>
+    </main>
 
     <div id="goalModal" class="modal" onclick="handleOutsideClick(event, 'goalModal')">
         <div class="modal-content">
@@ -79,11 +87,11 @@
                 </div>
                 <div class="form-group">
                     <label for="targetAmount">Số tiền mục tiêu</label>
-                    <input type="number" id="targetAmount" min="1" step="any" placeholder="Ví dụ: 1000000" required>
+                    <input type="number" id="targetAmount" min="1" step="1" placeholder="Ví dụ: 1000000" required>
                 </div>
                 <div class="form-group">
                     <label for="currentAmount">Số tiền hiện tại</label>
-                    <input type="number" id="currentAmount" min="0" step="any" value="0" placeholder="0" required>
+                    <input type="number" id="currentAmount" min="0" step="1" value="0" placeholder="0" required>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn" onclick="closeModal()">Hủy</button>
@@ -102,7 +110,7 @@
             <form id="depositForm">
                 <div class="form-group">
                     <label for="depositAmount">Số tiền cộng thêm</label>
-                    <input type="number" id="depositAmount" min="1" step="any" placeholder="Nhập số tiền muốn thêm..." required>
+                    <input type="number" id="depositAmount" min="1" step="1" placeholder="Nhập số tiền muốn thêm..." required>
                     <div class="quick-amounts">
                         <button type="button" class="btn btn-sm" onclick="addQuickAmount(100000)">+100.000</button>
                         <button type="button" class="btn btn-sm" onclick="addQuickAmount(500000)">+500.000</button>
@@ -117,7 +125,31 @@
         </div>
     </div>
 
-    <script src="js/common.js"></script>
-    <script src="script.js"></script>
+    <footer id="footer">
+        <div class="container footer-nav">
+            <div>
+                <h3>Quản lý chi tiêu</h3>
+                <p>Ứng dụng ghi chép thu chi hằng ngày, theo dõi mục tiêu tiết kiệm và xem báo cáo cá nhân.</p>
+            </div>
+            <div>
+                <h3>Chức năng</h3>
+                <ul>
+                    <li><a href="index.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="settings.html">Cài đặt</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Thông tin</h3>
+                <ul>
+                    <li>Đồ án môn CT188 - Nhập môn Lập trình Web</li>
+                    <li>Dữ liệu lưu trực tiếp trên trình duyệt</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/scripts.js"></script>
 </body>
 </html>

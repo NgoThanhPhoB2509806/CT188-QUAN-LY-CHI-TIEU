@@ -4,119 +4,127 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lịch sử giao dịch | Quản lý chi tiêu</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app-layout">
-        <aside class="sidebar">
-            <a class="brand" href="index.html">
-                <img class="brand-logo" src="images/logo.png" alt="" width="34" height="34">
-                <span>Quản lý chi tiêu</span>
-            </a>
-            <nav class="nav-list">
-                <a class="nav-link" href="index.html">Mục tiêu tiết kiệm</a>
-                <a class="nav-link active" href="LSGD.html">Lịch sử giao dịch</a>
-                <a class="nav-link" href="BCTK.html">Báo cáo thống kê</a>
-                <a class="nav-link" href="settings.html">Cài đặt</a>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img class="logo-icon" src="images/logo.png" alt="Logo Quản lý chi tiêu" width="44" height="44">
+                    <span>Quản lý chi tiêu</span>
+                </a>
+                <button type="button" class="menu-icon" onclick="toggleMenu()" aria-label="Mở menu">&#9776;</button>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html" class="active">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="settings.html">Cài đặt</a></li>
+                </ul>
             </nav>
-            <div class="sidebar-user">
-                <span class="user-avatar" id="sidebarUserAvatar">TK</span>
-                <span id="sidebarUserName">Tài khoản</span>
+
+            <a href="settings.html" class="header-user" title="Hồ sơ cá nhân">
+                <span class="user-avatar" id="headerUserAvatar">TK</span>
+                <span id="headerUserName">Tài khoản</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Lịch sử giao dịch</h1>
+                    <p class="page-subtitle">Xem và quản lý các khoản thu chi của bạn.</p>
+                </div>
+                <div class="header-actions">
+                    <a class="btn" href="BCTK.html">Xem báo cáo</a>
+                    <button id="addButton" class="btn btn-primary" type="button">+ Thêm giao dịch</button>
+                </div>
             </div>
-        </aside>
 
-        <main class="main-content">
-            <div class="page-container">
-                <header class="page-header">
-                    <div>
-                        <h1>Lịch sử giao dịch</h1>
-                        <p class="page-subtitle">Xem và quản lý các khoản thu chi của bạn.</p>
-                    </div>
-                    <div class="header-actions">
-                        <a class="btn" href="BCTK.html">Xem báo cáo</a>
-                        <button id="addButton" class="btn btn-primary" type="button">+ Thêm giao dịch</button>
-                    </div>
-                </header>
+            <div id="storageError" class="alert-box error hidden"></div>
 
-                <div id="storageError" class="alert-box error hidden"></div>
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-label">Tổng thu</div>
+                    <div class="summary-value income-text" id="incomeTotal">0 đ</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Tổng chi</div>
+                    <div class="summary-value expense-text" id="expenseTotal">0 đ</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Số dư</div>
+                    <div class="summary-value balance-text" id="balanceTotal">0 đ</div>
+                </div>
+            </section>
 
-                <section class="summary-grid">
-                    <div class="summary-card">
-                        <div class="summary-label">Tổng thu</div>
-                        <div class="summary-value income-text" id="incomeTotal">0 đ</div>
-                    </div>
-                    <div class="summary-card">
-                        <div class="summary-label">Tổng chi</div>
-                        <div class="summary-value expense-text" id="expenseTotal">0 đ</div>
-                    </div>
-                    <div class="summary-card">
-                        <div class="summary-label">Số dư</div>
-                        <div class="summary-value balance-text" id="balanceTotal">0 đ</div>
-                    </div>
-                </section>
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Tìm và lọc giao dịch</h2>
+                    <button id="resetButton" class="btn-link" type="button">Xóa bộ lọc</button>
+                </div>
 
-                <section class="panel">
-                    <div class="panel-header">
-                        <h2>Tìm và lọc giao dịch</h2>
-                        <button id="resetButton" class="btn-link" type="button">Xóa bộ lọc</button>
+                <div class="filters-grid filters-grid-6">
+                    <div class="filter-field filter-field-wide">
+                        <label for="searchInput">Tìm kiếm</label>
+                        <input id="searchInput" type="search" placeholder="Tìm mô tả hoặc danh mục...">
                     </div>
-
-                    <div class="filters-grid">
-                        <div class="filter-field filter-field-wide">
-                            <label for="searchInput">Tìm kiếm</label>
-                            <input id="searchInput" type="search" placeholder="Tìm mô tả hoặc danh mục...">
-                        </div>
-                        <div class="filter-field">
-                            <label for="startDate">Từ ngày</label>
-                            <input id="startDate" type="date">
-                        </div>
-                        <div class="filter-field">
-                            <label for="endDate">Đến ngày</label>
-                            <input id="endDate" type="date">
-                        </div>
-                        <div class="filter-field">
-                            <label for="typeFilter">Loại giao dịch</label>
-                            <select id="typeFilter">
-                                <option value="all">Tất cả</option>
-                                <option value="income">Thu</option>
-                                <option value="expense">Chi</option>
-                            </select>
-                        </div>
-                        <div class="filter-field">
-                            <label for="categoryFilter">Danh mục</label>
-                            <select id="categoryFilter">
-                                <option value="all">Tất cả danh mục</option>
-                            </select>
-                        </div>
+                    <div class="filter-field">
+                        <label for="startDate">Từ ngày</label>
+                        <input id="startDate" type="date">
                     </div>
-                </section>
-
-                <section class="panel">
-                    <div class="panel-header">
-                        <h2>Danh sách giao dịch</h2>
+                    <div class="filter-field">
+                        <label for="endDate">Đến ngày</label>
+                        <input id="endDate" type="date">
                     </div>
-
-                    <div class="table-scroll">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Ngày</th>
-                                    <th>Danh mục</th>
-                                    <th>Mô tả</th>
-                                    <th>Loại</th>
-                                    <th class="text-right">Số tiền</th>
-                                    <th>Chi tiết</th>
-                                </tr>
-                            </thead>
-                            <tbody id="transactionList"></tbody>
-                        </table>
+                    <div class="filter-field">
+                        <label for="typeFilter">Loại giao dịch</label>
+                        <select id="typeFilter">
+                            <option value="all">Tất cả</option>
+                            <option value="income">Thu nhập</option>
+                            <option value="expense">Chi tiêu</option>
+                        </select>
                     </div>
+                    <div class="filter-field">
+                        <label for="categoryFilter">Danh mục</label>
+                        <select id="categoryFilter">
+                            <option value="all">Tất cả danh mục</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
 
-                    <p id="emptyMessage" class="empty-message">Không tìm thấy giao dịch nào.</p>
-                </section>
-            </div>
-        </main>
-    </div>
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Danh sách giao dịch</h2>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ngày</th>
+                                <th>Danh mục</th>
+                                <th>Mô tả</th>
+                                <th>Loại</th>
+                                <th class="text-right">Số tiền</th>
+                                <th>Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionList"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message">Không tìm thấy giao dịch nào.</p>
+            </section>
+        </div>
+    </main>
 
     <div id="transactionPopup" class="modal">
         <div class="modal-content">
@@ -155,8 +163,8 @@
                     <div class="form-group">
                         <label for="transactionType">Loại giao dịch</label>
                         <select id="transactionType" required>
-                            <option value="expense">Chi</option>
-                            <option value="income">Thu</option>
+                            <option value="expense">Chi tiêu</option>
+                            <option value="income">Thu nhập</option>
                         </select>
                     </div>
 
@@ -172,7 +180,7 @@
 
                     <div class="form-group">
                         <label for="transactionAmount">Số tiền</label>
-                        <input id="transactionAmount" type="number" min="1" step="any" required>
+                        <input id="transactionAmount" type="number" min="1" step="1" required>
                     </div>
 
                     <div class="modal-footer">
@@ -184,7 +192,31 @@
         </div>
     </div>
 
-    <script src="js/common.js"></script>
-    <script src="js/app_LSGD.js"></script>
+    <footer id="footer">
+        <div class="container footer-nav">
+            <div>
+                <h3>Quản lý chi tiêu</h3>
+                <p>Ứng dụng ghi chép thu chi hằng ngày, theo dõi mục tiêu tiết kiệm và xem báo cáo cá nhân.</p>
+            </div>
+            <div>
+                <h3>Chức năng</h3>
+                <ul>
+                    <li><a href="index.html">Mục tiêu tiết kiệm</a></li>
+                    <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="BCTK.html">Báo cáo thống kê</a></li>
+                    <li><a href="settings.html">Cài đặt</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Thông tin</h3>
+                <ul>
+                    <li>Đồ án môn CT188 - Nhập môn Lập trình Web</li>
+                    <li>Dữ liệu lưu trực tiếp trên trình duyệt</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/scripts.js"></script>
 </body>
 </html>
