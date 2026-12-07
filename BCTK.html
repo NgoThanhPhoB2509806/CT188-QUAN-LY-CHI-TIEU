@@ -1,242 +1,213 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f7fb">
-    <title>Báo cáo thống kê | Expense Manager</title>
-    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style_BCTK.css">
+    <title>Báo cáo thống kê | Quản lý chi tiêu</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <div class="app-shell">
+    <div class="app-layout">
         <aside class="sidebar">
-            <a class="brand" href="index.html" aria-label="Expense Manager - Trang chủ">
-                <span class="brand-mark" aria-hidden="true">E</span>
-                <span>Expense<span class="brand-light">Manager</span></span>
+            <a class="brand" href="index.html">
+                <img class="brand-logo" src="images/logo.png" alt="" width="34" height="34">
+                <span>Quản lý chi tiêu</span>
             </a>
-
-            <p class="nav-caption">MENU CHÍNH</p>
-            <nav class="nav flex-column" aria-label="Điều hướng chính">
-                <a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span>Tổng quan</a>
-                <a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">↕</span>Giao dịch</a>
-                <a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">▦</span>Danh mục</a>
-                <a class="nav-link active" href="BCTK.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Báo cáo thống kê</a>
+            <nav class="nav-list">
+                <a class="nav-link" href="index.html">Mục tiêu tiết kiệm</a>
+                <a class="nav-link" href="LSGD.html">Lịch sử giao dịch</a>
+                <a class="nav-link active" href="BCTK.html">Báo cáo thống kê</a>
+                <a class="nav-link" href="settings.html">Cài đặt</a>
             </nav>
-
-            <div class="sidebar-note">
-                <span class="sidebar-note-icon" aria-hidden="true">✦</span>
-                <strong>Hiểu rõ dòng tiền</strong>
-                <p>Theo dõi thu chi để đưa ra quyết định tài chính tốt hơn mỗi ngày.</p>
+            <div class="sidebar-user">
+                <span class="user-avatar" id="sidebarUserAvatar">TK</span>
+                <span id="sidebarUserName">Tài khoản</span>
             </div>
         </aside>
 
         <main class="main-content">
-            <header class="page-header">
-                <div>
-                    <p class="eyebrow">TỔNG QUAN TÀI CHÍNH</p>
-                    <h1>Báo cáo thống kê</h1>
-                    <p class="page-subtitle">Theo dõi và phân tích tình hình thu chi của bạn.</p>
-                </div>
-                <div class="header-actions">
-                    <button class="btn btn-outline-secondary" id="printBtn" type="button">
-                        <span aria-hidden="true">⎙</span> In báo cáo
-                    </button>
-                    <button class="btn btn-primary" id="exportBtn" type="button">
-                        <span aria-hidden="true">↓</span> Xuất CSV
-                    </button>
-                </div>
-            </header>
-
-            <div id="reportMessage" class="report-message d-none" role="status" aria-live="polite"></div>
-
-            <section class="filter-panel card" aria-labelledby="filterTitle">
-                <div class="filter-heading">
+            <div class="page-container">
+                <header class="page-header">
                     <div>
-                        <h2 id="filterTitle">Bộ lọc báo cáo</h2>
-                        <p>Chọn khoảng thời gian và loại giao dịch muốn xem.</p>
+                        <h1>Báo cáo thống kê</h1>
+                        <p class="page-subtitle">Theo dõi và phân tích tình hình thu chi của bạn.</p>
                     </div>
-                    <button class="btn btn-link reset-button" id="resetFiltersBtn" type="button">Đặt lại bộ lọc</button>
-                </div>
+                    <div class="header-actions">
+                        <button class="btn" id="printBtn" type="button">In báo cáo</button>
+                        <button class="btn btn-primary" id="exportBtn" type="button">Xuất CSV</button>
+                    </div>
+                </header>
 
-                <div class="period-presets" role="group" aria-label="Chọn nhanh khoảng thời gian">
-                    <button class="period-button" type="button" data-period="month">Tháng này</button>
-                    <button class="period-button" type="button" data-period="last-month">Tháng trước</button>
-                    <button class="period-button" type="button" data-period="three-months">3 tháng</button>
-                    <button class="period-button" type="button" data-period="year">Năm nay</button>
-                    <button class="period-button" type="button" data-period="all">Toàn thời gian</button>
-                </div>
+                <div id="reportMessage" class="alert-box hidden"></div>
 
-                <div class="row g-3 align-items-end filter-fields">
-                    <div class="col-6 col-lg-3">
-                        <label for="startDate" class="form-label">Từ ngày</label>
-                        <input type="date" id="startDate" class="form-control">
+                <section class="panel no-print">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Bộ lọc báo cáo</h2>
+                            <p class="panel-sub">Chọn khoảng thời gian và loại giao dịch muốn xem.</p>
+                        </div>
+                        <button class="btn-link" id="resetFiltersBtn" type="button">Đặt lại bộ lọc</button>
                     </div>
-                    <div class="col-6 col-lg-3">
-                        <label for="endDate" class="form-label">Đến ngày</label>
-                        <input type="date" id="endDate" class="form-control">
-                    </div>
-                    <div class="col-6 col-lg-2">
-                        <label for="typeFilter" class="form-label">Loại giao dịch</label>
-                        <select id="typeFilter" class="form-select">
-                            <option value="all">Tất cả</option>
-                            <option value="income">Thu nhập</option>
-                            <option value="expense">Chi tiêu</option>
-                        </select>
-                    </div>
-                    <div class="col-6 col-lg-2">
-                        <label for="categoryFilter" class="form-label">Danh mục</label>
-                        <select id="categoryFilter" class="form-select">
-                            <option value="all">Tất cả danh mục</option>
-                        </select>
-                    </div>
-                    <div class="col-12 col-lg-2">
-                        <button class="btn btn-primary w-100" id="filterBtn" type="button">Áp dụng</button>
-                    </div>
-                </div>
-            </section>
 
-            <section class="stats-grid" aria-label="Các chỉ số tài chính">
-                <article class="stat-card card income-card">
-                    <div class="stat-card-top">
-                        <span class="stat-label">Tổng thu nhập</span>
-                        <span class="stat-icon income-icon" aria-hidden="true">↗</span>
+                    <div class="period-presets">
+                        <button class="period-button" type="button" data-period="month">Tháng này</button>
+                        <button class="period-button" type="button" data-period="last-month">Tháng trước</button>
+                        <button class="period-button" type="button" data-period="three-months">3 tháng</button>
+                        <button class="period-button" type="button" data-period="year">Năm nay</button>
+                        <button class="period-button" type="button" data-period="all">Toàn thời gian</button>
                     </div>
-                    <p class="stat-value" id="totalIncome">0 ₫</p>
-                    <p class="stat-footnote">Trong khoảng thời gian đã chọn</p>
-                    <span class="comparison-note" id="incomeComparison"></span>
-                </article>
-                <article class="stat-card card expense-card">
-                    <div class="stat-card-top">
-                        <span class="stat-label">Tổng chi tiêu</span>
-                        <span class="stat-icon expense-icon" aria-hidden="true">↘</span>
-                    </div>
-                    <p class="stat-value" id="totalExpense">0 ₫</p>
-                    <p class="stat-footnote">Trong khoảng thời gian đã chọn</p>
-                    <span class="comparison-note" id="expenseComparison"></span>
-                </article>
-                <article class="stat-card card balance-card">
-                    <div class="stat-card-top">
-                        <span class="stat-label">Dòng tiền ròng</span>
-                        <span class="stat-icon balance-icon" aria-hidden="true">⇄</span>
-                    </div>
-                    <p class="stat-value" id="balance">0 ₫</p>
-                    <p class="stat-footnote">Thu nhập trừ chi tiêu</p>
-                    <span class="comparison-note" id="balanceComparison"></span>
-                </article>
-                <article class="stat-card card savings-card">
-                    <div class="stat-card-top">
-                        <span class="stat-label">Tỷ lệ tiết kiệm</span>
-                        <span class="stat-icon savings-icon" aria-hidden="true">％</span>
-                    </div>
-                    <p class="stat-value" id="savingsRate">0%</p>
-                    <p class="stat-footnote">Phần thu nhập còn lại sau chi tiêu</p>
-                    <span class="comparison-note" id="savingsComparison"></span>
-                </article>
-            </section>
 
-            <section class="insights-grid" aria-label="Tóm tắt giao dịch">
-                <article class="insight-card card">
-                    <span class="insight-icon" aria-hidden="true">▤</span>
-                    <div><p class="insight-label">Số giao dịch</p><strong id="transactionCount">0</strong></div>
-                </article>
-                <article class="insight-card card">
-                    <span class="insight-icon insight-icon-warm" aria-hidden="true">★</span>
-                    <div><p class="insight-label">Danh mục chi nhiều nhất</p><strong id="topExpenseCategory">Chưa có dữ liệu</strong></div>
-                </article>
-                <article class="insight-card card">
-                    <span class="insight-icon insight-icon-blue" aria-hidden="true">◷</span>
-                    <div><p class="insight-label">Chi tiêu trung bình / ngày</p><strong id="averageDailyExpense">0 ₫</strong></div>
-                </article>
-            </section>
+                    <div class="filters-grid">
+                        <div class="filter-field">
+                            <label for="startDate">Từ ngày</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        <div class="filter-field">
+                            <label for="endDate">Đến ngày</label>
+                            <input type="date" id="endDate">
+                        </div>
+                        <div class="filter-field">
+                            <label for="typeFilter">Loại giao dịch</label>
+                            <select id="typeFilter">
+                                <option value="all">Tất cả</option>
+                                <option value="income">Thu nhập</option>
+                                <option value="expense">Chi tiêu</option>
+                            </select>
+                        </div>
+                        <div class="filter-field">
+                            <label for="categoryFilter">Danh mục</label>
+                            <select id="categoryFilter">
+                                <option value="all">Tất cả danh mục</option>
+                            </select>
+                        </div>
+                        <div class="filter-field">
+                            <button class="btn btn-primary" id="filterBtn" type="button">Áp dụng</button>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="charts-grid" aria-label="Biểu đồ phân tích">
-                <article class="chart-card card">
-                    <div class="section-heading">
-                        <div><h2>Thu nhập và chi tiêu</h2><p id="trendCaption">Biến động theo thời gian</p></div>
-                        <span class="chart-legend"><i class="legend-dot income-dot"></i>Thu nhập <i class="legend-dot expense-dot"></i>Chi tiêu</span>
-                    </div>
-                    <div class="chart-container">
-                        <canvas id="incomeExpenseChart" aria-label="Biểu đồ thu nhập và chi tiêu" role="img"></canvas>
-                        <p class="chart-empty d-none" id="trendEmpty">Chưa có dữ liệu trong khoảng thời gian này.</p>
-                    </div>
-                </article>
-                <article class="chart-card card">
-                    <div class="section-heading">
-                        <div><h2>Chi tiêu theo danh mục</h2><p>Tỷ trọng từng danh mục trong tổng chi</p></div>
-                    </div>
-                    <div class="chart-container category-chart-container">
-                        <canvas id="categoryChart" aria-label="Biểu đồ chi tiêu theo danh mục" role="img"></canvas>
-                        <p class="chart-empty d-none" id="categoryEmpty">Chưa có khoản chi nào trong kỳ.</p>
-                    </div>
-                </article>
-            </section>
+                <section class="summary-grid summary-grid-4">
+                    <article class="summary-card">
+                        <div class="summary-label">Tổng thu nhập</div>
+                        <div class="summary-value income-text" id="totalIncome">0 đ</div>
+                        <div class="summary-sub" id="incomeComparison"></div>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-label">Tổng chi tiêu</div>
+                        <div class="summary-value expense-text" id="totalExpense">0 đ</div>
+                        <div class="summary-sub" id="expenseComparison"></div>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-label">Dòng tiền ròng</div>
+                        <div class="summary-value balance-text" id="balance">0 đ</div>
+                        <div class="summary-sub" id="balanceComparison"></div>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-label">Tỷ lệ tiết kiệm</div>
+                        <div class="summary-value" id="savingsRate">0%</div>
+                        <div class="summary-sub" id="savingsComparison"></div>
+                    </article>
+                </section>
 
-            <section class="transactions-card card" aria-labelledby="transactionsTitle">
-                <div class="transactions-heading">
-                    <div>
-                        <h2 id="transactionsTitle">Chi tiết giao dịch</h2>
-                        <p id="tableSummary">Các giao dịch trong khoảng thời gian đã chọn</p>
-                    </div>
-                    <div class="table-tools">
-                        <label class="search-control">
-                            <span class="visually-hidden">Tìm giao dịch</span>
-                            <span aria-hidden="true">⌕</span>
+                <section class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-label">Số giao dịch</div>
+                        <div class="summary-value" id="transactionCount">0</div>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-label">Danh mục chi nhiều nhất</div>
+                        <div class="summary-value" id="topExpenseCategory">Chưa có dữ liệu</div>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-label">Chi tiêu trung bình / ngày</div>
+                        <div class="summary-value" id="averageDailyExpense">0 đ</div>
+                    </article>
+                </section>
+
+                <section class="charts-grid">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Thu nhập và chi tiêu</h2>
+                                <p class="panel-sub" id="trendCaption">Biến động theo thời gian</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="incomeExpenseChart"></canvas>
+                            <div id="trendFallback" class="chart-fallback hidden"></div>
+                            <p class="empty-message hidden" id="trendEmpty">Chưa có dữ liệu trong khoảng thời gian này.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Chi tiêu theo danh mục</h2>
+                                <p class="panel-sub">Tỷ trọng từng danh mục trong tổng chi</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                            <div id="categoryFallback" class="chart-fallback hidden"></div>
+                            <p class="empty-message hidden" id="categoryEmpty">Chưa có khoản chi nào trong kỳ.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Chi tiết giao dịch</h2>
+                            <p class="panel-sub" id="tableSummary">Các giao dịch trong khoảng thời gian đã chọn</p>
+                        </div>
+                        <div class="table-tools">
                             <input type="search" id="searchInput" placeholder="Tìm giao dịch..." autocomplete="off">
-                        </label>
-                        <label class="page-size-control" for="pageSize">
-                            <span class="visually-hidden">Số giao dịch mỗi trang</span>
-                            <select id="pageSize" class="form-select form-select-sm">
+                            <select id="pageSize">
                                 <option value="10">10 / trang</option>
                                 <option value="25">25 / trang</option>
                                 <option value="50">50 / trang</option>
                             </select>
-                        </label>
-                        <label class="sort-control" for="sortBy">
-                            <span class="visually-hidden">Sắp xếp giao dịch</span>
-                            <select id="sortBy" class="form-select form-select-sm">
+                            <select id="sortBy">
                                 <option value="date-desc">Mới nhất</option>
                                 <option value="date-asc">Cũ nhất</option>
                                 <option value="amount-desc">Số tiền cao</option>
                                 <option value="amount-asc">Số tiền thấp</option>
                             </select>
-                        </label>
+                        </div>
                     </div>
-                </div>
 
-                <div class="table-responsive">
-                    <table class="table align-middle">
-                        <thead>
-                            <tr><th scope="col">Ngày</th><th scope="col">Danh mục</th><th scope="col">Mô tả</th><th scope="col">Loại</th><th scope="col" class="text-end">Số tiền</th></tr>
-                        </thead>
-                        <tbody id="transactionTable"></tbody>
-                    </table>
-                    <div class="table-empty d-none" id="emptyMessage">
-                        <span aria-hidden="true">▤</span>
-                        <strong>Chưa tìm thấy giao dịch</strong>
-                        <p>Thử điều chỉnh bộ lọc hoặc từ khóa tìm kiếm.</p>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Danh mục</th>
+                                    <th>Mô tả</th>
+                                    <th>Loại</th>
+                                    <th class="text-right">Số tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionTable"></tbody>
+                        </table>
                     </div>
-                </div>
 
-                <div class="table-footer">
-                    <p id="paginationSummary">Hiển thị 0 giao dịch</p>
-                    <div class="pagination-controls">
-                        <button class="page-button" id="previousPageBtn" type="button" aria-label="Trang trước">‹</button>
-                        <span id="pageInfo">0 / 0</span>
-                        <button class="page-button" id="nextPageBtn" type="button" aria-label="Trang sau">›</button>
+                    <p class="empty-message hidden" id="emptyMessage">Chưa tìm thấy giao dịch phù hợp.</p>
+
+                    <div class="table-footer">
+                        <span id="paginationSummary">Hiển thị 0 giao dịch</span>
+                        <div class="pagination-controls">
+                            <button class="btn btn-sm" id="previousPageBtn" type="button">&lt;</button>
+                            <span id="pageInfo">0 / 0</span>
+                            <button class="btn btn-sm" id="nextPageBtn" type="button">&gt;</button>
+                        </div>
                     </div>
-                </div>
-            </section>
-
-            <footer class="page-footer">Báo cáo được tổng hợp từ dữ liệu giao dịch trên thiết bị của bạn.</footer>
+                </section>
+            </div>
         </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/common.js"></script>
     <script src="js/app_BCTK.js"></script>
 </body>
-
 </html>
