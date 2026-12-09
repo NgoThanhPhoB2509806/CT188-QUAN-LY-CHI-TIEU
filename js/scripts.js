@@ -1,4 +1,3 @@
-// Kho lưu trữ dữ liệu trong trình duyệt
 const GOALS_KEY = "qlct_savings_goals";
 const TX_KEY = "transactions";
 const SETTINGS_KEY = "qlct_settings";
@@ -11,15 +10,24 @@ const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z]{2,}$/;
 const PHONE_REGEX = /^0[35789][0-9]{8}$/;
 const PASSWORD_REGEX = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
 
+function isLoggedIn() {
+    var currentUser = readJson(CURRENT_USER_KEY, null);
+    return !!(currentUser && currentUser.username);
+}
+
+function isHomePage() {
+    var page = window.location.pathname.split(/[\\/]/).pop().toLowerCase();
+    return page === "" || page === "index.html";
+}
+
 function isAuthPage() {
     var page = window.location.pathname.split(/[\\/]/).pop().toLowerCase();
     return page === "login.html" || page === "register.html";
 }
 
 function checkAuthRedirect() {
-    var currentUser = readJson(CURRENT_USER_KEY, null);
-    var loggedIn = !!(currentUser && currentUser.username);
-    if (!loggedIn && !isAuthPage()) {
+    var loggedIn = isLoggedIn();
+    if (!loggedIn && !isAuthPage() && !isHomePage()) {
         window.location.replace("login.html");
         return true;
     }
@@ -126,19 +134,30 @@ function getUserDisplayName() {
 }
 
 function updateHeaderUser() {
+    var loggedIn = isLoggedIn();
     var settings = readJson(SETTINGS_KEY, {});
-    var savedName = getUserDisplayName();
+    var savedName = loggedIn ? getUserDisplayName() : "";
     var displayName = savedName || "Tài khoản";
     var initials = savedName
         ? savedName.split(/\s+/).map(function (p) { return p[0]; }).join("").slice(0, 2).toUpperCase()
         : "TK";
+
+    var authBtn = document.getElementById("headerAuthBtn");
+    var userBox = document.getElementById("headerUserBox");
+    var navSettings = document.getElementById("navSettingsItem");
+    var footerSettings = document.getElementById("footerSettingsItem");
+
+    if (authBtn) authBtn.classList.toggle("hidden", loggedIn);
+    if (userBox) userBox.classList.toggle("hidden", !loggedIn);
+    if (navSettings) navSettings.classList.toggle("hidden", !loggedIn);
+    if (footerSettings) footerSettings.classList.toggle("hidden", !loggedIn);
 
     var nameEl = document.getElementById("headerUserName");
     var avatarEl = document.getElementById("headerUserAvatar");
     if (nameEl) nameEl.textContent = displayName;
     if (avatarEl) {
         avatarEl.textContent = "";
-        if (settings.avatarDataUrl) {
+        if (loggedIn && settings.avatarDataUrl) {
             var img = document.createElement("img");
             img.src = settings.avatarDataUrl;
             img.alt = "Ảnh đại diện";
@@ -185,7 +204,7 @@ function exportTransactionsCsv(list, filename) {
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 }
 
-// Trang Mục tiêu tiết kiệm (index.html)
+// Trang Mục tiêu tiết kiệm (goals.html / index.html)
 var goals = [];
 var activeDepositGoalId = null;
 
@@ -475,49 +494,62 @@ function initGoalsPage() {
         monthBadge.textContent = "Tháng " + (now.getMonth() + 1) + "/" + now.getFullYear();
     }
 
-    document.getElementById("goalForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = document.getElementById("goalName").value.trim();
-        var target = Number(document.getElementById("targetAmount").value);
-        var current = Number(document.getElementById("currentAmount").value || 0);
+    var goalForm = document.getElementById("goalForm");
+    if (goalForm && !goalForm.dataset.bound) {
+        goalForm.dataset.bound = "1";
+        goalForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var name = document.getElementById("goalName").value.trim();
+            var target = Number(document.getElementById("targetAmount").value);
+            var current = Number(document.getElementById("currentAmount").value || 0);
 
-        if (!name) return alert("Vui lòng nhập tên mục tiêu!");
-        if (!Number.isFinite(target) || target <= 0) return alert("Số tiền mục tiêu phải lớn hơn 0!");
-        if (!Number.isFinite(current) || current < 0) return alert("Số tiền hiện tại phải lớn hơn hoặc bằng 0!");
+            if (!name) return alert("Vui lòng nhập tên mục tiêu!");
+            if (!Number.isFinite(target) || target <= 0) return alert("Số tiền mục tiêu phải lớn hơn 0!");
+            if (!Number.isFinite(current) || current < 0) return alert("Số tiền hiện tại phải lớn hơn hoặc bằng 0!");
 
-        goals.push({ id: Date.now(), name: name, targetAmount: target, currentAmount: current });
-        if (!saveJson(GOALS_KEY, goals)) {
-            goals.pop();
-            return alert("Không thể lưu dữ liệu mục tiêu.");
-        }
-        renderGoals();
-        closeModal();
-    });
+            goals.push({ id: Date.now(), name: name, targetAmount: target, currentAmount: current });
+            if (!saveJson(GOALS_KEY, goals)) {
+                goals.pop();
+                return alert("Không thể lưu dữ liệu mục tiêu.");
+            }
+            renderGoals();
+            closeModal();
+        });
+    }
 
-    document.getElementById("depositForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var amount = Number(document.getElementById("depositAmount").value);
-        if (!Number.isFinite(amount) || amount <= 0) return alert("Số tiền cộng thêm phải lớn hơn 0!");
+    var depositForm = document.getElementById("depositForm");
+    if (depositForm && !depositForm.dataset.bound) {
+        depositForm.dataset.bound = "1";
+        depositForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var amount = Number(document.getElementById("depositAmount").value);
+            if (!Number.isFinite(amount) || amount <= 0) return alert("Số tiền cộng thêm phải lớn hơn 0!");
 
-        var goal = goals.find(function (g) { return g.id === activeDepositGoalId; });
-        if (!goal) return closeDepositModal();
+            var goal = goals.find(function (g) { return g.id === activeDepositGoalId; });
+            if (!goal) return closeDepositModal();
 
-        goal.currentAmount += amount;
-        if (!saveJson(GOALS_KEY, goals)) {
-            goal.currentAmount -= amount;
-            return alert("Không thể lưu dữ liệu mục tiêu.");
-        }
-        renderGoals();
-        closeDepositModal();
-    });
+            goal.currentAmount += amount;
+            if (!saveJson(GOALS_KEY, goals)) {
+                goal.currentAmount -= amount;
+                return alert("Không thể lưu dữ liệu mục tiêu.");
+            }
+            renderGoals();
+            closeDepositModal();
+        });
+    }
 
-    document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        if (document.getElementById("goalModal").classList.contains("open")) closeModal();
-        if (document.getElementById("depositModal").classList.contains("open")) closeDepositModal();
-        var quickModal = document.getElementById("quickTxModal");
-        if (quickModal && quickModal.classList.contains("open")) closeQuickTxModal();
-    });
+    if (!document.body.dataset.goalEscBound) {
+        document.body.dataset.goalEscBound = "1";
+        document.addEventListener("keydown", function (e) {
+            if (e.key !== "Escape") return;
+            var gModal = document.getElementById("goalModal");
+            var dModal = document.getElementById("depositModal");
+            var qModal = document.getElementById("quickTxModal");
+            if (gModal && gModal.classList.contains("open")) closeModal();
+            if (dModal && dModal.classList.contains("open")) closeDepositModal();
+            if (qModal && qModal.classList.contains("open")) closeQuickTxModal();
+        });
+    }
 
     renderGoals();
 }
@@ -608,11 +640,23 @@ function renderHomeDashboard() {
 }
 
 function initHomePage() {
+    var landingEl = document.getElementById("landingSection");
+    var dashboardEl = document.getElementById("dashboardSection");
     var recentEl = document.getElementById("recentTransactionList");
-    if (!recentEl) return;
+    if (!landingEl || !dashboardEl || !recentEl) return;
+
+    if (!isLoggedIn()) {
+        landingEl.classList.remove("hidden");
+        dashboardEl.classList.add("hidden");
+        return;
+    }
+
+    landingEl.classList.add("hidden");
+    dashboardEl.classList.remove("hidden");
 
     var quickForm = document.getElementById("quickTxForm");
-    if (quickForm) {
+    if (quickForm && !quickForm.dataset.bound) {
+        quickForm.dataset.bound = "1";
         quickForm.addEventListener("submit", function (e) {
             e.preventDefault();
             var date = document.getElementById("quickTxDate").value;
@@ -639,6 +683,7 @@ function initHomePage() {
         });
     }
 
+    loadGoalsList();
     renderHomeDashboard();
 }
 
@@ -1423,7 +1468,7 @@ function initSettingsPage() {
     }
 }
 
-// Validate & Đăng ký / Đăng nhập (tham khảo từ dự án movie)
+// Validate & Đăng ký / Đăng nhập
 function isNumber(event) {
     var key = event.which || event.keyCode;
     if (key < 48 || key > 57) return false;
@@ -1642,5 +1687,67 @@ if (!checkAuthRedirect()) {
         initSettingsPage();
         initRegisterPage();
         initLoginPage();
+    });
+}
+function isMobileViewport() {
+    return window.matchMedia("(max-width: 768px)").matches;
+}
+
+function syncNavbarByViewport() {
+    var navbar = document.querySelector(".navbar");
+    var menuBtn = document.querySelector(".menu-icon");
+    if (!navbar) return;
+
+    if (!isMobileViewport()) {
+        navbar.classList.remove("active");
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+}
+
+function syncChartsByViewport() {
+    if (typeof Chart === "undefined" || !Array.isArray(Chart.instances)) return;
+    var mobile = isMobileViewport();
+
+    Chart.instances.forEach(function (chart) {
+        if (!chart || !chart.options) return;
+        if (chart.config && chart.config.type === "doughnut" && chart.options.plugins && chart.options.plugins.legend) {
+            chart.options.plugins.legend.position = mobile ? "bottom" : "right";
+        }
+        if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
+            chart.options.plugins.legend.labels.boxWidth = mobile ? 10 : 12;
+            chart.options.plugins.legend.labels.font = { size: mobile ? 11 : 12 };
+        }
+        chart.resize();
+        chart.update("none");
+    });
+}
+
+function initResponsiveAdaptation() {
+    syncNavbarByViewport();
+
+    // Đóng menu mobile khi bấm ra ngoài hoặc bấm chọn link
+    document.addEventListener("click", function (e) {
+        if (!isMobileViewport()) return;
+        var navbar = document.querySelector(".navbar");
+        var menuBtn = document.querySelector(".menu-icon");
+        if (!navbar || !navbar.classList.contains("active")) return;
+
+        var clickedInsideNav = navbar.contains(e.target);
+        var clickedMenuBtn = menuBtn && menuBtn.contains(e.target);
+        var clickedLink = e.target.closest && e.target.closest(".navbar a");
+
+        if (clickedLink || (!clickedInsideNav && !clickedMenuBtn)) {
+            navbar.classList.remove("active");
+            if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            syncNavbarByViewport();
+            syncChartsByViewport();
+        }, 120);
     });
 }
