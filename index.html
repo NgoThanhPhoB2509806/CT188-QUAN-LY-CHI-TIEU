@@ -24,87 +24,147 @@
                     <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
                     <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
                     <li><a href="BCTK.html">Báo cáo thống kê</a></li>
-                    <li><a href="settings.html">Cài đặt</a></li>
+                    <li id="navSettingsItem"><a href="settings.html">Cài đặt</a></li>
                 </ul>
             </nav>
 
-            <a href="settings.html" class="header-user" title="Hồ sơ cá nhân">
+            <a href="login.html" class="header-auth-btn" id="headerAuthBtn" title="Đăng nhập hoặc đăng ký">
+                <span>Đăng nhập / Đăng ký</span>
+            </a>
+
+            <a href="settings.html" class="header-user hidden" id="headerUserBox" title="Hồ sơ cá nhân">
                 <span class="user-avatar" id="headerUserAvatar">TK</span>
                 <span id="headerUserName">Tài khoản</span>
             </a>
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <div class="container">
-            <div class="page-header">
-                <div>
-                    <h1>Xin chào, <span id="homeUserName">Bạn</span></h1>
-                    <p class="page-subtitle" id="homeCurrentMonth">Tổng quan thu chi và tiết kiệm cá nhân.</p>
-                </div>
-                <div class="header-actions">
-                    <button type="button" class="btn btn-primary" onclick="openQuickTxModal()">+ Thêm giao dịch nhanh</button>
-                </div>
-            </div>
-
             <div id="storageError" class="alert-box error hidden"></div>
 
-            <section class="summary-grid summary-grid-4">
-                <div class="summary-card">
-                    <div class="summary-label">Số dư hiện tại</div>
-                    <div class="summary-value balance-text" id="homeBalance">0 đ</div>
-                    <div class="summary-sub">Tổng thu - tổng chi</div>
+            <section id="landingSection" class="landing-wrap hidden">
+                <div class="landing-hero">
+                    <div class="landing-hero-content">
+                        <div class="landing-badge">
+                            <span>Đồ án CT188 &bull; Quản lý tài chính cá nhân</span>
+                        </div>
+                        <h1>Kiểm soát thu chi rõ ràng, chạm mục tiêu tiết kiệm dễ dàng</h1>
+                        <p class="landing-desc">
+                            Ghi chép giao dịch hằng ngày, theo dõi mục tiêu tiết kiệm và xem biểu đồ thống kê trực quan ngay trên trình duyệt của bạn.
+                        </p>
+                        <div class="landing-actions">
+                            <a href="register.html" class="btn btn-primary btn-hero">Bắt đầu miễn phí (Đăng ký)</a>
+                            <a href="login.html" class="btn btn-hero">Đăng nhập</a>
+                        </div>
+                    </div>
+
+                    <div class="landing-hero-image">
+                        <img src="images/heo.png" alt="Minh họa tiết kiệm và quản lý chi tiêu">
+                    </div>
                 </div>
-                <div class="summary-card">
-                    <div class="summary-label">Thu tháng này</div>
-                    <div class="summary-value income-text" id="homeMonthIncome">0 đ</div>
-                    <div class="summary-sub" id="homeMonthLabel1">Tháng hiện tại</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-label">Chi tháng này</div>
-                    <div class="summary-value expense-text" id="homeMonthExpense">0 đ</div>
-                    <div class="summary-sub" id="homeMonthLabel2">Tháng hiện tại</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-label">Đã tiết kiệm</div>
-                    <div class="summary-value" id="homeTotalSaved">0 đ</div>
-                    <div class="summary-sub" id="homeGoalCountText">0 mục tiêu</div>
+
+                <div class="landing-features">
+                    <article class="summary-card landing-card">
+                        <div class="feature-icon feature-icon-wallet" aria-hidden="true">
+                            <img src="images/so.png" alt="" width="34" height="34">
+                        </div>
+                        <div class="feature-text">
+                            <h3>Ghi chép thu chi nhanh</h3>
+                            <p>Phân loại khoản thu và chi tiêu theo ngày, danh mục rõ ràng, dễ tra cứu.</p>
+                        </div>
+                    </article>
+
+                    <article class="summary-card landing-card">
+                        <div class="feature-icon feature-icon-goal" aria-hidden="true">
+                            <img src="images/logo.png" alt="" width="34" height="34">
+                        </div>
+                        <div class="feature-text">
+                            <h3>Mục tiêu tiết kiệm</h3>
+                            <p>Theo dõi phần trăm hoàn thành từng khoản tiết kiệm và tích lũy từng ngày.</p>
+                        </div>
+                    </article>
+
+                    <article class="summary-card landing-card">
+                        <div class="feature-icon feature-icon-chart" aria-hidden="true">
+                            <img src="images/bieudo.png" alt="" width="34" height="34">
+                        </div>
+                        <div class="feature-text">
+                            <h3>Báo cáo &amp; biểu đồ</h3>
+                            <p>Tổng hợp dòng tiền, tỷ lệ tiết kiệm, biểu đồ cột và hình tròn trực quan.</p>
+                        </div>
+                    </article>
                 </div>
             </section>
 
-            <section class="home-grid">
-                <div class="panel">
-                    <div class="panel-header">
-                        <h2>5 giao dịch gần nhất</h2>
-                        <a href="LSGD.html" class="btn-link">Xem tất cả</a>
+            <div id="dashboardSection" class="hidden">
+                <div class="page-header">
+                    <div>
+                        <h1>Xin chào, <span id="homeUserName">Bạn</span></h1>
+                        <p class="page-subtitle" id="homeCurrentMonth">Tổng quan thu chi và tiết kiệm cá nhân.</p>
                     </div>
-
-                    <div class="table-scroll">
-                        <table class="home-table">
-                            <thead>
-                                <tr>
-                                    <th>Ngày</th>
-                                    <th>Danh mục</th>
-                                    <th>Mô tả</th>
-                                    <th class="text-right">Số tiền</th>
-                                </tr>
-                            </thead>
-                            <tbody id="recentTransactionList"></tbody>
-                        </table>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary" onclick="openQuickTxModal()">+ Thêm giao dịch nhanh</button>
                     </div>
-
-                    <p id="homeEmptyTx" class="empty-message">Chưa có giao dịch nào.</p>
                 </div>
 
-                <div class="panel">
-                    <div class="panel-header">
-                        <h2>Mục tiêu tiết kiệm</h2>
-                        <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">+ Tạo</button>
+                <section class="summary-grid summary-grid-4">
+                    <div class="summary-card">
+                        <div class="summary-label">Số dư hiện tại</div>
+                        <div class="summary-value balance-text" id="homeBalance">0 đ</div>
+                        <div class="summary-sub">Tổng thu - tổng chi</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Thu tháng này</div>
+                        <div class="summary-value income-text" id="homeMonthIncome">0 đ</div>
+                        <div class="summary-sub" id="homeMonthLabel1">Tháng hiện tại</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Chi tháng này</div>
+                        <div class="summary-value expense-text" id="homeMonthExpense">0 đ</div>
+                        <div class="summary-sub" id="homeMonthLabel2">Tháng hiện tại</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Đã tiết kiệm</div>
+                        <div class="summary-value" id="homeTotalSaved">0 đ</div>
+                        <div class="summary-sub" id="homeGoalCountText">0 mục tiêu</div>
+                    </div>
+                </section>
+
+                <section class="home-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>5 giao dịch gần nhất</h2>
+                            <a href="LSGD.html" class="btn-link">Xem tất cả</a>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="home-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ngày</th>
+                                        <th>Danh mục</th>
+                                        <th>Mô tả</th>
+                                        <th class="text-right">Số tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTransactionList"></tbody>
+                            </table>
+                        </div>
+
+                        <p id="homeEmptyTx" class="empty-message">Chưa có giao dịch nào.</p>
                     </div>
 
-                    <div id="homeGoalList" class="home-goal-list"></div>
-                </div>
-            </section>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Mục tiêu tiết kiệm</h2>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">+ Tạo</button>
+                        </div>
+
+                        <div id="homeGoalList" class="home-goal-list"></div>
+                    </div>
+                </section>
+            </div>
         </div>
     </main>
 
@@ -200,26 +260,36 @@
     <footer id="footer">
         <div class="container footer-nav">
             <div>
-                <h3>Quản lý chi tiêu</h3>
-                <p>Ứng dụng ghi chép thu chi hằng ngày, theo dõi mục tiêu tiết kiệm và xem báo cáo cá nhân.</p>
+                <h3 class="footer-brand">
+                    <img src="images/logo.png" alt="Logo Quản lý chi tiêu" width="24" height="24">
+                    <span>Quản lý chi tiêu</span>
+                </h3>
+                <p>Công cụ ghi chép thu chi hằng ngày, theo dõi mục tiêu tiết kiệm và xem báo cáo trực quan.</p>
             </div>
+
             <div>
-                <h3>Chức năng</h3>
-                <ul>
+                <h3>Điều hướng</h3>
+                <ul class="footer-links-2col">
                     <li><a href="index.html">Trang chủ</a></li>
-                    <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
                     <li><a href="LSGD.html">Lịch sử giao dịch</a></li>
+                    <li><a href="goals.html">Mục tiêu tiết kiệm</a></li>
                     <li><a href="BCTK.html">Báo cáo thống kê</a></li>
-                    <li><a href="settings.html">Cài đặt</a></li>
+                    <li id="footerSettingsItem"><a href="settings.html">Cài đặt</a></li>
                 </ul>
             </div>
+
             <div>
                 <h3>Thông tin</h3>
                 <ul>
                     <li>Đồ án môn CT188 - Nhập môn Lập trình Web</li>
-                    <li>Dữ liệu lưu trực tiếp trên trình duyệt</li>
+                    <li>Dữ liệu lưu ngay trên trình duyệt của bạn</li>
                 </ul>
             </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Quản lý chi tiêu. Đồ án CT188.</span>
+            <span>Giao diện web quản lý tài chính cá nhân</span>
         </div>
     </footer>
 
