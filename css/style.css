@@ -155,7 +155,6 @@ main {
     display: block;
 }
 
-/* Footer */
 #footer {
     background-color: #2c3e50;
     color: #e2e8f0;
@@ -193,7 +192,6 @@ main {
     text-decoration: underline;
 }
 
-/* Tieu de trang & Nut bam */
 .page-header {
     display: flex;
     justify-content: space-between;
@@ -1292,7 +1290,6 @@ body.dark .error-mess {
     }
 }
 
-/* In bao cao */
 @media print {
     #header,
     #footer,
@@ -1304,4 +1301,241 @@ body.dark .error-mess {
     main {
         padding: 0;
     }
+}
+.header-auth-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    color: #1e293b;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.header-auth-btn:hover {
+    background-color: #f1f5f9;
+}
+
+.header-auth-btn svg {
+    color: #1d4ed8;
+}
+
+.landing-wrap {
+    padding: 16px 0 8px;
+}
+
+.landing-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    align-items: center;
+    gap: 32px;
+    padding: 16px 8px 34px;
+}
+
+.landing-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #e8effc;
+    color: #1d4ed8;
+    border: 1px solid #cbd9f8;
+    font-size: 12.5px;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.landing-hero-content h1 {
+ font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+    font-size: clamp(28px, 3.8vw, 44px);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+
+    
+}
+
+.landing-desc {
+    color: #475569;
+    font-size: 15.5px;
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 24px;
+}
+
+.landing-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-hero {
+    padding: 11px 22px;
+    font-size: 14.5px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.landing-hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.landing-hero-image img {
+    width: 100%;
+    max-width: 410px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+/* 3 the tinh nang ben duoi */
+.landing-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+}
+
+.landing-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.feature-icon-wallet {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.feature-icon-goal {
+    background-color: #fce7f3;
+}
+
+.feature-icon-goal img {
+    object-fit: contain;
+}
+
+.feature-icon-chart {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.feature-text h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.feature-text p {
+    color: #475569;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, auto));
+    gap: 6px 20px;
+}
+
+body.dark .landing-hero-content h1,
+body.dark .feature-text h3 {
+    color: #f1f5f9;
+}
+
+body.dark .landing-desc,
+body.dark .feature-text p {
+    color: #cbd5e1;
+}
+
+body.dark .landing-badge {
+    background-color: #1e3a5f;
+    border-color: #3b82f6;
+    color: #93c5fd;
+}
+
+body.dark .landing-hero-image img {
+    mix-blend-mode: normal;
+    border-radius: 12px;
+}
+
+@media (max-width: 1080px) {
+    .header-auth-btn {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .landing-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .landing-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .landing-actions {
+        justify-content: center;
+    }
+
+    .landing-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .landing-hero-content h1 {
+        font-size: 26px;
+    }
+
+    .footer-links-2col {
+        grid-template-columns: 1fr;
+    }
+}
+
+#footer .footer-bottom {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    opacity: 0.8;
 }
