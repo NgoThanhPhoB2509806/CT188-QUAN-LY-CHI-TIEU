@@ -999,6 +999,33 @@ input[readonly] {
     font-size: 14px;
 }
 
+.password-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrap input {
+    padding-right: 58px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 4px;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: #1d4ed8;
+}
+
 .input-box.invalid {
     border: 2px solid #b91c1c;
     background-color: #fee2e2;
@@ -1204,6 +1231,15 @@ body.dark input[readonly] {
 body.dark .input-box.invalid {
     background-color: #450a0a;
     border-color: #f87171;
+}
+
+body.dark .password-toggle {
+    color: #cbd5e1;
+}
+
+body.dark .password-toggle:hover,
+body.dark .password-toggle:focus-visible {
+    color: #93c5fd;
 }
 
 body.dark .error-mess {
