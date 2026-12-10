@@ -1597,6 +1597,31 @@ function initRegisterPage() {
     });
 }
 
+function initPasswordToggles() {
+    document.querySelectorAll('input[type="password"]').forEach(function (input) {
+        var wrapper = document.createElement("div");
+        wrapper.className = "password-wrap";
+
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "password-toggle";
+        button.textContent = "Hiện";
+        button.setAttribute("aria-label", "Hiện mật khẩu");
+
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+        wrapper.appendChild(button);
+
+        button.addEventListener("click", function () {
+            var isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            button.textContent = isPassword ? "Ẩn" : "Hiện";
+            button.setAttribute("aria-label", isPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+            input.focus();
+        });
+    });
+}
+
 function initLoginPage() {
     var loginForm = document.getElementById("loginForm");
     if (!loginForm) return;
@@ -1680,6 +1705,7 @@ function initLoginPage() {
 if (!checkAuthRedirect()) {
     document.addEventListener("DOMContentLoaded", function () {
         initCommon();
+        initPasswordToggles();
         initGoalsPage();
         initHomePage();
         initHistoryPage();
